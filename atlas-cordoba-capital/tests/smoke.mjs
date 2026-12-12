@@ -6,7 +6,7 @@ const target='http://127.0.0.1:8765/';
 const browser=await chromium.launch({headless:true});
 const center={lat:-31.4167,lng:-64.1833};
 const polygon=(x,y)=>({type:'Polygon',coordinates:[[[x-.00031,y-.00031],[x+.00031,y-.00031],[x+.00031,y+.00031],[x-.00031,y+.00031],[x-.00031,y-.00031]]]});
-const parcel=(account,nom,geom=polygon(center.lng,center.lat),extra={})=>({type:'Feature',id:'test.'+account,geometry:geom,properties:{Nro_Cuenta:account,Nomenclatura:nom,Tipo:'Urbano',Estado:'Edificado',Superficie_Terreno:250,Superficie_Edificada:0,Valuacion_Total:12345678,Valuacion_Tierra:2345678,Valuacion_Mejoras:10000000,Titular:'NO_MOSTRAR_PRUEBA',DNI:'NO_MOSTRAR_DNI',...extra}});
+const parcel=(account,nom,geom=polygon(center.lng,center.lat),extra={})=>({type:'Feature',id:'test.'+account,geometry:geom,properties:{Nro_Cuenta:account,Nomenclatura:nom,Tipo:'Urbano',Estado:'Edificado',Superficie_Terreno:250,Superficie_Mejoras:0,base_imponible_tierra_urbana:2200000,base_imponible_mejoras:10000000,vigencia_desde:'2026-01-01',Valuacion_Total:12345678,Valuacion_Tierra:2345678,Valuacion_Mejoras:10000000,Titular:'NO_MOSTRAR_PRUEBA',DNI:'NO_MOSTRAR_DNI',...extra}});
 const a=parcel('110100000001','1101010507024007'),b=parcel('110100000002','110101050702400700002'),neighbor=parcel('110100000099','1101010507024099',polygon(center.lng+.004,center.lat));
 const fiscal=(p,status)=>({type:'Feature',id:'tax.'+p.properties.Nro_Cuenta,geometry:p.geometry,properties:{Nro_Cuenta:p.properties.Nro_Cuenta,Nomenclatura:p.properties.Nomenclatura,estado_deuda:status,monto_deuda:999999}});
 const fakeLayers=[
@@ -56,6 +56,18 @@ async function setup(page,offline=false){
        return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fc(features))});
      }
    }
+   if(url.hostname==='gis.cordoba.gob.ar'){
+     if(offline)return route.abort('failed');
+     const match=url.pathname.match(/MapServer\/(\d+)(\/query)?$/),id=Number(match?.[1]);
+     const names={38:'Parcela',60:'Manzanas',52:'Barrio',56:'CPC 2022',50:'Zona',51:'Distrito',48:'Ejido municipal',58:'Espacio verde',59:'Areas verdes',35:'Parcela futura',39:'Manzanas no oficializadas',41:'Loteo',34:'Dominio superpuesto'};
+     if(!names[id])return route.abort('failed');
+     if(!match[2])return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({name:names[id],fields:[{name:'nomenclatura',type:'esriFieldTypeString',alias:'Nomenclatura'},{name:'superficie',type:'esriFieldTypeDouble',alias:'Superficie'},{name:'denominacion',type:'esriFieldTypeString',alias:'Denominación'},{name:'notasinternas',type:'esriFieldTypeString',alias:'Notas internas'},{name:'creadopor',type:'esriFieldTypeString',alias:'Creado por'}]})});
+     assert.equal(url.searchParams.get('geometryType'),'esriGeometryPoint');
+     assert.equal(url.searchParams.get('returnGeometry'),'false');
+     assert(!/notasinternas|creadopor|\*/i.test(url.searchParams.get('outFields')||''));
+     const props=id===38?{nomenclatura:'0507024007',superficie:250,denominacion:'REGISTRO-MUNICIPAL-TEST',notasinternas:'NO_MOSTRAR_INTERNO'}:id===52?{denominacion:'Barrio de prueba'}:id===56?{denominacion:'CPC de prueba'}:id===60?{nomenclatura:'0507024',superficie:5000}:null;
+     return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({features:props?[{attributes:props}]:[]})});
+   }
    if(url.hostname.includes('photon'))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({features:[{properties:{street:'Calle de prueba',housenumber:'100',city:'Córdoba'}}]})});
    if(url.hostname.includes('overpass'))return route.fulfill({status:200,contentType:'application/json',body:'{"elements":[]}'});
    if(route.request().resourceType()==='image')return route.fulfill({status:200,contentType:'image/png',body:png});
@@ -86,6 +98,7 @@ try{
  await page.getByRole('tab',{name:'Rentas',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('Al día · clasificación de la capa'));
  assert((await page.locator('#parcelPanel').innerText()).includes('Contribución municipal'));
+ assert((await page.locator('#parcelPanel').innerText()).includes('Base imponible de tierra urbana'));
  assert.equal(await page.getByRole('link',{name:'Consultar / pagar en Rentas'}).getAttribute('href'),'https://www.rentascordoba.gob.ar/emisiontributaria/ver-y-pagar/inmobiliario');
  assert.equal(await page.getByRole('link',{name:'Consultar / pagar contribución municipal'}).getAttribute('href'),'https://tributariomuni.cordoba.gob.ar/');
  await page.getByRole('tab',{name:'Resumen'}).click();
@@ -97,6 +110,8 @@ try{
  await page.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('TEST-Z1')&&document.querySelector('#parcelPanel').innerText.includes('Residencial'));
  assert((await page.locator('#parcelPanel').innerText()).includes('FOS'));
  assert((await page.locator('#parcelPanel').innerText()).includes('05-07-024'));
+ await page.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('REGISTRO-MUNICIPAL-TEST'));
+ assert(!(await body.innerText()).includes('NO_MOSTRAR_INTERNO'));
  await page.getByRole('tab',{name:'Entorno'}).click();
  await page.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('Barrio de prueba'));
  await page.getByRole('tab',{name:'Resumen'}).click();
@@ -132,4 +147,38 @@ try{
  await off.close();
  assert.deepEqual(errors,[],'No JS page errors');
  console.log('ALL BROWSER CHECKS PASSED (synthetic fixtures, not real fiscal records)');
+ // Exercise the real official APIs through Chromium; no account values are printed or retained.
+ const real=await browser.newContext({viewport:{width:1360,height:900}});
+ const livePage=await real.newPage();
+ const liveErrors=[];livePage.on('pageerror',e=>liveErrors.push(e.name));
+ await livePage.route('**/*',async route=>{
+   const u=new URL(route.request().url());
+   if(u.hostname==='127.0.0.1'||u.hostname==='idecor-ws.mapascordoba.gob.ar'||u.hostname==='gis.cordoba.gob.ar'){
+     if(route.request().resourceType()==='image')return route.fulfill({status:200,contentType:'image/png',body:png});
+     return route.continue();
+   }
+   if(route.request().resourceType()==='image')return route.fulfill({status:200,contentType:'image/png',body:png});
+   return route.abort('failed');
+ });
+ try{
+   await livePage.goto(target+'#lat=-31.4176&lng=-64.1901&z=17&base=street&layers=parcel',{waitUntil:'domcontentloaded'});
+   await livePage.waitForFunction(()=>window.__ATLAS_TEST__);
+   const viewport=await livePage.locator('#mapViewport').boundingBox();
+   await livePage.locator('#mapViewport').click({position:{x:viewport.width/2,y:viewport.height/2}});
+   await livePage.waitForFunction(()=>!['none','loading'].includes(window.__ATLAS_TEST__.inspectorStatus),{},{timeout:25000});
+   const status=await livePage.evaluate(()=>window.__ATLAS_TEST__.inspectorStatus);
+   assert.equal(status,'ok','Live parcel must resolve at known public test point');
+   assert((await livePage.locator('#parcelPanel').innerText()).includes('Valuación fiscal total'));
+   assert(await livePage.locator('#parcelPanel button[data-copy]').count()>0);
+   await livePage.getByRole('tab',{name:'Rentas',exact:true}).click();
+   await livePage.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('Base imponible'),{},{timeout:18000});
+   assert(await livePage.getByRole('link',{name:'Consultar / pagar en Rentas'}).isVisible());
+   console.log('PASS live browser: Catastro real and fiscal base, official Rentas handoff');
+   await livePage.getByRole('tab',{name:'Municipalidad'}).click();
+   await livePage.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('Consultado ahora')&&document.querySelector('#parcelPanel').innerText.includes('FOS'),{},{timeout:30000});
+   await livePage.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('Municipalidad · Parcela · Consultado ahora'),{},{timeout:30000});
+   assert.deepEqual(liveErrors,[]);
+   console.log('PASS live browser: municipal parcel registry and municipal ordinance data displayed');
+ } finally {await real.close();}
+
 } finally {await browser.close();}
