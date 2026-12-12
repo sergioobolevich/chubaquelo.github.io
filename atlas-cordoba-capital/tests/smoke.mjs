@@ -10,7 +10,7 @@ const parcel=(account,nom,geom=polygon(center.lng,center.lat),extra={})=>({type:
 const a=parcel('110100000001','1101010507024007'),b=parcel('110100000002','110101050702400700002'),neighbor=parcel('110100000099','1101010507024099',polygon(center.lng+.004,center.lat));
 const fiscal=(p,status)=>({type:'Feature',id:'tax.'+p.properties.Nro_Cuenta,geometry:p.geometry,properties:{Nro_Cuenta:p.properties.Nro_Cuenta,Nomenclatura:p.properties.Nomenclatura,estado_deuda:status,monto_deuda:999999}});
 const fakeLayers=[
- ['idecor:parcelas_deuda_inmobiliaria','Parcelas Deuda Inmobiliaria'],
+ ['idecor:parcelas_deuda_inmobiliaria','Rentas Córdoba · Inmobiliario Cumplidor'],
  ['idecor:cordoba_ocupacion_suelo','Córdoba - Ocupación del suelo'],
  ['idecor:cordoba_uso_suelo','Córdoba - Uso del suelo'],
  ['idecor:cordoba_fraccionamiento','Córdoba - Fraccionamiento'],
