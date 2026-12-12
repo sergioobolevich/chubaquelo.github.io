@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Atlas Córdoba Capital: explorá barrios, parcelas, servicios y datos geográficos de la ciudad en un solo mapa." />
-  <title>Atlas Córdoba Capital · Mapa de la ciudad</title>
+  <title>Atlas Córdoba Capital · Catastro, Rentas y Municipalidad</title>
   
   <style>
 :root{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111e32;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--blue:#155eef;--border:#e3e9f1;--muted:#69788b;--surface:#fff;--sky:#f7f9fd;--shadow:0 10px 30px rgba(15,32,54,.12)}*{box-sizing:border-box}body{margin:0;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:inherit}svg{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}svg path,svg line{vector-effect:non-scaling-stroke}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.mobile-only{display:none!important}.topbar{height:66px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:0 22px;position:relative;z-index:30;background:#fff}.identity,.header-right{display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;white-space:nowrap}.brand-mark{width:34px;height:34px;display:flex;align-items:flex-end;gap:3px;justify-content:center;border-radius:9px;background:#145aee;padding:9px 7px}.brand-mark span{display:block;width:7px;background:#fff;border-radius:2px 2px 1px 1px;transform:skew(-13deg)}.brand-mark span:nth-child(1){height:12px}.brand-mark span:nth-child(2){height:19px}.brand-mark span:nth-child(3){height:14px;background:#a5f3cf}.brand-text{font-size:18px;font-weight:600;letter-spacing:-.7px;display:flex;align-items:baseline;gap:4px}.brand-text strong{font-weight:800}.brand-text small{font-size:9px;color:#155eef;font-weight:850;letter-spacing:.7px;margin-left:3px}.place-indicator{border-left:1px solid #dce3ed;padding-left:20px;display:flex;align-items:center;gap:7px;font-size:12px;color:#435269}.place-dot{display:block;background:#12a370;border:3px solid #cbf9e4;width:11px;height:11px;border-radius:50%}.chevron{color:#8d99a8;font-size:17px;margin-left:2px}.header-hint{color:#8290a1;font-size:12px}.top-action,.icon-btn{background:white;border:1px solid var(--border);color:#344054;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s ease}.top-action{height:37px;padding:0 12px;font-size:12px;font-weight:650}.top-action svg{width:16px;height:16px}.icon-btn{width:36px;height:36px;font-size:16px}.icon-btn svg{width:19px;height:19px}.top-action:hover,.icon-btn:hover{background:#f4f7fc;border-color:#d0daf0}.workspace{display:flex;height:calc(100dvh - 66px);min-height:380px}.sidebar{width:350px;min-width:350px;border-right:1px solid var(--border);background:#fff;z-index:20;display:flex;flex-direction:column;position:relative}.sidebar-head{padding:25px 23px 15px;display:flex;justify-content:space-between}.eyebrow{font-size:10px;color:#8190a4;font-weight:850;letter-spacing:1px}.sidebar-head h1{margin:5px 0 0;font-size:20px;letter-spacing:-.7px;font-weight:760}.search-wrap{position:relative;margin:0 20px}.search-wrap svg{position:absolute;left:13px;top:13px;width:19px;height:19px;color:#798a9f}.search-wrap input{width:100%;height:46px;background:#f9fbfe;border:1px solid #dbe3ef;border-radius:10px;padding:0 47px 0 40px;color:#192b47;font-size:13px;outline:none}.search-wrap input:focus{background:white;border-color:#6397f9;box-shadow:0 0 0 3px #dfeaff}.search-wrap input::placeholder{color:#9ca7b6}.search-shortcut{position:absolute;right:12px;top:12px;font-size:12px;color:#93a1b1;border:1px solid #e2e8f0;border-radius:4px;padding:2px 6px;background:white}.search-tip{font-size:11px;color:#8491a4;margin:9px 23px 14px}.search-results{position:absolute;top:150px;left:19px;right:19px;background:white;border:1px solid #d5dfee;border-radius:12px;z-index:60;box-shadow:0 18px 35px #16345127;overflow:hidden;max-height:350px;overflow-y:auto}.search-result{padding:12px 14px;display:flex;gap:10px;border:0;border-bottom:1px solid #edf0f4;width:100%;text-align:left;background:white;color:#17283f}.search-result:hover,.search-result:focus-visible{background:#f1f6ff;outline:none}.result-pin{color:var(--blue);margin-top:3px}.result-title{display:block;font-size:13px;font-weight:700}.result-sub{display:block;font-size:11px;margin-top:4px;color:#8090a3}.search-loading,.search-empty{padding:18px;font-size:12px;color:#718096;line-height:1.5}.side-scroll{flex:1;min-height:0;overflow:auto;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#dae1ec transparent}.side-section{padding:18px 20px 20px;border-top:1px solid #eef1f5}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.section-title h2{font-size:13px;margin:0;letter-spacing:-.1px;font-weight:760}.text-btn{border:0;background:none;color:#2463e8;font-size:11px;padding:3px 0;font-weight:700}.text-btn:hover{text-decoration:underline}.small-muted{color:#9aa6b4;font-size:10px}.neighborhoods,.expand-neighborhoods{display:flex;flex-wrap:wrap;gap:7px}.neighborhood-chip{background:#f6f8fb;border:1px solid #e6eaf1;border-radius:7px;padding:8px 11px;font-size:11.5px;color:#46556a;white-space:nowrap}.neighborhood-chip:hover,.neighborhood-chip.active{background:#ebf2ff;border-color:#a3befa;color:#145aee}.expand-neighborhoods{padding-top:8px}.quick-layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.layer-card{position:relative;display:flex;gap:10px;align-items:center;background:white;border:1px solid #e4eaf2;border-radius:10px;padding:11px 10px;min-height:65px;text-align:left;color:#263a56;transition:.15s}.layer-card:hover{border-color:#a3bafb;background:#f9fbff}.layer-card[aria-pressed=true]{background:#eff5ff;border-color:#7fa8f9;box-shadow:inset 0 0 0 1px #c2d5fb}.layer-symbol{width:33px;height:33px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}.layer-card > span:nth-child(2){flex:1;min-width:0}.layer-card-name{display:block;font-size:11.5px;font-weight:730;line-height:1.25}.layer-card-sub{display:block;font-size:9px;color:#8490a1;margin-top:3px}.layer-card-check{position:absolute;right:6px;top:6px;background:#155eef;color:white;width:14px;height:14px;border-radius:50%;font-size:9px;display:none;align-items:center;justify-content:center}.layer-card[aria-pressed=true] .layer-card-check{display:flex}.count-pill{padding:2px 6px;margin-left:2px;border-radius:12px;background:#eff3f8;color:#60728b;font-size:10px}.active-layers{display:flex;flex-direction:column;gap:10px}.empty-note{color:#95a1b0;font-size:11px;line-height:1.6;padding:5px 0}.active-layer{border:1px solid #e4eaf2;border-radius:10px;padding:10px;background:#fcfdff}.active-layer-line{display:flex;justify-content:space-between;align-items:center;gap:8px}.layer-name{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:680}.layer-name .small-icon{font-size:15px}.layer-close{border:0;background:transparent;color:#728099;font-size:17px;width:23px;height:25px}.layer-meta{font-size:10px;color:#8895a6;padding:4px 0 0 23px}.layer-opacity{padding-left:23px;display:flex;align-items:center;gap:8px;margin-top:7px;color:#75839b;font-size:10px}.layer-opacity input{width:100%;accent-color:#155eef;height:4px}.compact-section{padding:8px 15px}.accordion-button{border:0;background:white;display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 7px;font-size:12px;font-weight:650;color:#415673;text-align:left}.accordion-icon{font-size:17px;color:#6088bc;margin-right:8px}.accordion-button:hover{color:#175bee}.advanced-list{padding:0 6px 11px}.advanced-layer{display:flex;align-items:center;justify-content:space-between;padding:10px 8px;border-top:1px solid #edf0f4;font-size:11px}.advanced-layer small{display:block;color:#8b98aa;font-size:10px;margin-top:4px}.advanced-layer input{accent-color:#155eef}.sources-section p{font-size:11px;color:#8491a5;line-height:1.55;margin-top:0}.sources-links{display:flex;gap:16px;margin-top:12px}.sources-links a{font-size:11px;color:#1e5ee5;text-decoration:none;font-weight:600}.source-rows{display:grid;gap:8px}.source-row{display:flex;justify-content:space-between;font-size:11px;color:#526680}.source-row span:last-child{color:#7e8ca0}.source-dot{display:inline-block;border-radius:50%;width:7px;height:7px;margin-right:6px;background:#b9c5d5}.source-dot.ok{background:#13b883}.source-dot.wait{background:#e1a72b}.sidebar-footer{display:flex;align-items:center;gap:7px;padding:13px 19px;border-top:1px solid var(--border);font-size:10.5px;color:#728297;flex-shrink:0}.online-dot{width:7px;height:7px;border-radius:50%;background:#28b381}.footer-reset{background:none;border:0;color:#2863dd;font-size:10px;margin-left:auto;font-weight:700}.drawer-backdrop{display:none}.map-area{position:relative;flex:1;min-width:0;background:#eef2f6;overflow:hidden}.map-viewport{height:100%;position:relative;overflow:hidden;outline:none;touch-action:none;cursor:grab;background:#eef2f6}.map-viewport.dragging{cursor:grabbing}.map-viewport.selecting{cursor:crosshair}.map-fallback{position:absolute;inset:0;background:linear-gradient(40deg,#edf3ef,#f4f7fb);z-index:0;display:flex;justify-content:center;align-items:center;flex-direction:column;color:#8093a1;pointer-events:none}.fallback-grid{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(116,157,174,.065) 1px,transparent 1px),linear-gradient(rgba(116,157,174,.065) 1px,transparent 1px);background-size:45px 45px}.map-fallback p{font-size:16px;color:#697a88;font-weight:700;margin:0}.map-fallback small{font-size:11px;margin-top:7px}.map-tiles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.map-tiles.wms-tiles{z-index:2}.tile{width:256px;height:256px;position:absolute;user-select:none;pointer-events:none;max-width:none}.map-svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}.map-markers{position:absolute;inset:0;z-index:4;pointer-events:none}.map-tap-target{position:absolute;inset:0;z-index:5;background:transparent;pointer-events:none}.poi-marker,.selection-pin,.cluster-marker{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;filter:drop-shadow(0 2px 4px #15264232)}.poi-marker{width:29px;height:29px;border:3px solid white;border-radius:11px 11px 11px 1px;transform:translate(-50%,-100%) rotate(-45deg);display:flex;align-items:center;justify-content:center;background:#2165e8;color:#fff}.poi-marker span{display:block;transform:rotate(45deg);font-size:13px}.poi-marker:focus-visible,.cluster-marker:focus-visible{outline:4px solid #7aa5fb}.cluster-marker{border:3px solid white;border-radius:100px;background:#2267df;color:white;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 3px 10px #0f2d3c25;font-size:12px;transform:translate(-50%,-50%);min-width:38px;height:38px;padding:0 5px}.selection-pin{background:#1e5efa;width:15px;height:15px;border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #1a65f840}.map-overlays-top{position:absolute;top:18px;left:18px;right:18px;z-index:7;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.location-label{display:flex;align-items:center;gap:10px;padding:10px 14px;background:white;border:1px solid #e7ebf1;box-shadow:0 4px 17px #2037501e;border-radius:10px;pointer-events:auto}.location-label strong{font-size:12px;display:block}.location-label small{font-size:10px;color:#8593a5;display:block;margin-top:2px}.live-pulse{width:8px;height:8px;background:#1dbb80;border-radius:50%;box-shadow:0 0 0 4px #d5f4e7}.map-top-controls{display:flex;gap:8px;pointer-events:auto}.basemap-switch{display:flex;align-items:center;background:white;border:1px solid #e2e8f0;padding:4px;border-radius:10px;box-shadow:0 3px 16px #2037501d}.basemap-switch button{border:0;background:transparent;padding:9px 14px;font-size:11px;color:#77879a;border-radius:7px;font-weight:700}.basemap-switch button.selected{color:#1655dc;background:#edf4ff}.map-round-btn{border:1px solid #e2e8f0;background:white;width:41px;height:41px;display:flex;align-items:center;justify-content:center;color:#374a62;border-radius:10px;box-shadow:0 3px 16px #2037501d;font-size:22px}.map-round-btn svg{width:19px;height:19px}.map-round-btn:hover{background:#eef4ff}.map-right-controls{position:absolute;right:18px;top:84px;z-index:7;display:flex;flex-direction:column;gap:6px}.map-right-controls .map-round-btn{height:39px;width:41px}.tool-divider{border-top:1px solid #d5dfea;margin:2px 4px}.tool-strip{position:absolute;bottom:37px;left:50%;transform:translateX(-50%);z-index:8;display:flex;gap:3px;align-items:center;border:1px solid #dce5f0;background:white;padding:5px;border-radius:12px;box-shadow:0 6px 22px #1c385a25}.tool{display:flex;align-items:center;gap:7px;padding:10px 13px;border:0;background:none;border-radius:8px;font-size:11px;font-weight:700;color:#627287;white-space:nowrap}.tool.active{background:#e9f1ff;color:#1658e6}.tool svg{width:17px;height:17px}.tool:hover{background:#f3f6fa}.tool-separator{width:1px;height:22px;background:#e4e8f0;margin:0 4px}.tool-clear{padding:10px 13px}.map-bottom{pointer-events:none;position:absolute;bottom:12px;left:15px;right:15px;z-index:6;display:flex;justify-content:flex-end;align-items:center;gap:14px}.map-attribution{display:flex;gap:13px;color:#657b95;font-size:9px;text-shadow:0 1px 2px white;background:#ffffffd9;padding:5px 8px;border-radius:5px}.measurement-pill{margin-right:auto;background:white;border:1px solid #d8e2f0;border-radius:7px;padding:7px 10px;color:#234e98;font-size:11px;font-weight:700}.inspector{position:absolute;z-index:12;right:72px;bottom:96px;width:334px;max-height:min(64vh,550px);overflow-y:auto;background:white;border-radius:14px;border:1px solid #e2e8f1;box-shadow:0 10px 34px #19345227;padding:19px}.inspector[hidden],.radius-bar[hidden],.search-results[hidden],.expand-neighborhoods[hidden],.advanced-list[hidden],.measurement-pill[hidden]{display:none!important}.inspector-header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.inspector h2{font-size:18px;letter-spacing:-.4px;margin:6px 0 7px}.inspector-address{color:#6e7f94;font-size:11px;line-height:1.6;min-height:17px}.inspector-content{border-top:1px solid #e9edf4;margin-top:13px;padding-top:12px}.detail-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:11px}.detail-row span:first-child{color:#78899e}.detail-row strong{text-align:right;color:#253b56;font-weight:720}.inspector-actions{display:flex;gap:7px;margin-top:16px}.primary-btn,.secondary-btn{border-radius:8px;font-size:11px;font-weight:700;padding:10px 12px;white-space:nowrap}.primary-btn{background:#155eef;color:white;border:1px solid #155eef}.primary-btn:hover{background:#0648c9}.secondary-btn{background:white;color:#3662aa;border:1px solid #d7e1f0}.inspector-actions>*{flex:1}.external-actions{display:flex;gap:15px;margin-top:13px}.external-actions a{font-size:10px;color:#1e63ce;text-decoration:none;font-weight:600}.radius-bar{position:absolute;z-index:9;left:50%;bottom:111px;transform:translateX(-50%);background:white;border:1px solid #dde5f0;border-radius:13px;padding:16px 18px;box-shadow:var(--shadow);width:285px}.radius-header{display:flex;justify-content:space-between;font-size:13px}.mini-close{border:0;background:transparent;color:#64738a}.radius-bar p{font-size:11px;color:#66788f;line-height:1.5}.radius-input{display:flex;align-items:center;gap:10px;margin:10px 0}.radius-input input{flex:1;accent-color:var(--blue)}.radius-input output{white-space:nowrap;font-size:12px;font-weight:780;color:#1a4c9e;min-width:50px}.radius-bar .primary-btn{width:100%}.radius-bar small{font-size:9px;display:block;color:#9aa5b6;line-height:1.5;margin-top:9px}.toast{position:absolute;z-index:100;top:76px;left:50%;transform:translateX(-50%) translateY(-8px);background:#1b314d;color:white;padding:10px 15px;font-size:12px;border-radius:8px;opacity:0;transition:.18s ease;pointer-events:none;box-shadow:0 4px 14px #14203925}.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}.help-dialog{border:1px solid #dfe7f3;border-radius:16px;padding:22px;width:min(440px,calc(100vw - 28px));color:#172c47;box-shadow:0 20px 60px #14284655}.help-dialog::backdrop{background:#081b38a8}.dialog-top{display:flex;align-items:center;justify-content:space-between}.dialog-top h2{margin:0;font-size:18px}.help-dialog p{font-size:12px;color:#66788c;line-height:1.55}.help-dialog dl{display:grid;grid-template-columns:80px 1fr;gap:14px 10px;font-size:12px}.help-dialog dt{font-weight:700}.help-dialog dd{margin:0;color:#61738a}.help-dialog kbd{border:1px solid #dbe4f0;background:#f8fafc;padding:3px 6px;border-radius:5px}.full-width{width:100%;margin-top:10px}.offline-warning{color:#9a6413;font-weight:650}button:focus-visible,a:focus-visible{outline:3px solid #78aaff;outline-offset:2px}
@@ -15,6 +15,116 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .map-attribution a{color:inherit;text-decoration:underline;text-underline-offset:2px;pointer-events:auto}
+
+/* Property information is progressively disclosed: instant summary, relevant facts, original attributes. */
+.inspector{width:min(426px,calc(100% - 100px));max-height:min(79vh,725px);padding:21px;overscroll-behavior:contain}
+.inspector h2{font-size:20px;line-height:1.18;letter-spacing:-.5px}
+.inspector-address{font-size:12px;line-height:1.5}
+.inspector-content{margin-top:14px}
+.query-status{display:flex;align-items:center;gap:10px;background:#f3f7ff;color:#3d5d8e;padding:12px;border-radius:10px;font-size:12px}
+.busy-dot{display:inline-block;width:12px;height:12px;border:2px solid #c6d7f3;border-top-color:#145aee;border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.source-banner{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;color:#74829a;font-size:10px}
+.source-verified{display:inline-flex;align-items:center;gap:5px;background:#e9f8f0;color:#18774e;border-radius:5px;font-size:10px;padding:6px 8px;font-weight:720}
+.source-verified:before{content:'';width:6px;height:6px;border-radius:50%;background:#20ae70}
+.parcel-ident{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.parcel-badge{display:inline-flex;align-items:center;font-size:11px;color:#2057a5;background:#edf4ff;border:1px solid #d9e8fc;font-weight:720;padding:6px 9px;border-radius:7px;text-transform:capitalize}
+.parcel-subtype{font-size:11px;color:#708198}
+.parcel-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 15px}
+.parcel-kpi{background:#f8fafd;border:1px solid #e6edf6;border-radius:10px;padding:12px 10px;min-width:0}
+.parcel-kpi:last-child{grid-column:span 2;background:#f1f7ff;border-color:#dbe8fc}
+.parcel-kpi small{font-size:10px;color:#75859b;display:block;line-height:1.35}
+.parcel-kpi strong{font-size:17px;letter-spacing:-.3px;line-height:1.3;font-weight:780;color:#1b2d48;display:block;margin-top:5px;overflow-wrap:anywhere}
+.parcel-kpi span{font-size:10px;color:#617a9e;display:block;margin-top:2px}
+.info-section{border-top:1px solid #e8edf4;padding:13px 0}
+.info-section h3{font-size:12px;font-weight:780;color:#273953;margin:0 0 7px}
+.info-section .detail-row{line-height:1.45;font-size:11.5px;overflow-wrap:anywhere}
+.info-section .detail-row span{max-width:45%}
+.info-section .detail-row strong{max-width:55%;overflow-wrap:anywhere}
+.source-details{border:1px solid #e3e9f2;border-radius:9px;margin-top:10px;background:white}
+.source-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;font-size:11.5px;padding:12px;color:#1c5cbe;font-weight:730}
+.source-details summary::-webkit-details-marker{display:none}
+.source-details summary:after{content:'⌄';margin-left:auto;color:#8293ab;font-size:14px}
+.source-details[open] summary:after{content:'⌃'}
+.source-details summary span{font-size:10px;color:#8795ab;font-weight:500;white-space:nowrap}
+.details-table{max-height:290px;overflow:auto;border-top:1px solid #e8edf5;padding:8px 12px}
+.details-table .detail-row{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.details-table .detail-row strong{max-width:56%;overflow-wrap:anywhere}
+.source-disclaimer{font-size:10.5px;color:#7b899e;line-height:1.55;margin:9px 0 2px}
+.query-empty{background:#fafbfd;border:1px solid #e3eaf2;border-radius:11px;padding:13px}
+.query-empty strong{font-size:12px;line-height:1.4;display:block}
+.query-empty p{font-size:11px;color:#708096;line-height:1.55;margin:8px 0 10px}
+.inline-try{border:1px solid #c5d9f5;color:#175ed6;background:white;border-radius:7px;font-size:11px;font-weight:700;padding:8px 10px}
+.planning-status{font-size:11px;color:#8190a3;padding:10px 0;border-top:1px solid #e8edf4}
+.parcel-multi{display:block;font-size:11px;font-weight:700;margin-bottom:12px;color:#566a84}
+.parcel-multi select{display:block;margin-top:7px;width:100%;border:1px solid #dbe4ef;border-radius:8px;background:white;padding:10px;font-size:12px;color:#213d5d}
+.external-actions{justify-content:space-between;flex-wrap:wrap}
+.inspector-actions .secondary-btn,.inspector-actions .primary-btn{font-size:11px;white-space:normal;line-height:1.3}
+@media(max-width:780px){.inspector{left:0;right:0;bottom:0;width:100%;max-height:min(73dvh,690px);border-radius:18px 18px 0 0;padding:18px 17px max(16px,env(safe-area-inset-bottom));box-shadow:0 -8px 36px #182d4c35}.inspector h2{font-size:19px}.parcel-kpis{gap:7px}.parcel-kpi strong{font-size:16px}}
+
+/* Keep identity and close control reachable while long official records scroll. */
+.inspector-header{position:sticky;top:-21px;background:#fff;z-index:2;padding:5px 0 11px;margin-top:-5px;border-bottom:1px solid #edf1f6}
+.inspector .icon-btn{flex-shrink:0}
+@media(max-width:780px){.inspector-header{top:-18px}}
+
+
+/* Atlas Capital · ficha territorial v3 */
+.inspector{width:min(440px,calc(100% - 28px));max-height:calc(100% - 94px)}
+.inspector .detail-row{font-size:12.5px;line-height:1.5;gap:12px;padding:9px 0}
+.inspector .detail-row span{color:#4c5e76;flex:1;max-width:46%}
+.inspector .detail-row strong{font-variant-numeric:tabular-nums;color:#172c48;max-width:54%;text-align:right}
+.inspector .source-disclaimer{font-size:12px;color:#52647b;line-height:1.5}
+.inspector .info-section h3{font-size:14px;margin:0 0 8px}
+.inspector .source-details summary{font-size:13px;min-height:43px}
+.inspector .details-table{max-height:none}
+.inspector .source-banner{font-size:11px;line-height:1.35}
+.inspector .parcel-kpi small{font-size:12px;color:#4f6480}
+.inspector .parcel-kpi strong{font-size:19px;font-variant-numeric:tabular-nums}
+.inspector .parcel-kpi span{color:#415d82;font-size:11px}
+.parcel-tabs{display:grid;grid-template-columns:1fr 1fr 1.24fr 1fr;gap:3px;border-bottom:1px solid #dce5f0;margin:2px 0 15px}
+.parcel-tabs button{border:0;border-bottom:3px solid transparent;background:white;color:#536780;font-size:12px;font-weight:650;min-height:43px;padding:8px 3px;white-space:nowrap}
+.parcel-tabs button[aria-selected=true]{color:#145aee;border-bottom-color:#145aee}
+.parcel-tabs button:hover{background:#f2f6fd}
+.parcel-tabs button:focus-visible,.official-link:focus-visible,.copy-id:focus-visible,.parcel-jump:focus-visible{outline:2px solid #145aee;outline-offset:2px}
+.parcel-panel{min-width:0}
+.parcel-panel h3{font-size:14px;color:#172b47;margin:0 0 8px;line-height:1.35}
+.parcel-panel p{font-size:12.5px;line-height:1.5;color:#455a76}
+.parcel-section{padding:14px 0;border-top:1px solid #e3e9f2}
+.parcel-section:first-child{border-top:0;padding-top:0}
+.id-box{display:flex;flex-direction:column;gap:5px;padding:11px 0;border-bottom:1px solid #e6edf5}
+.id-box:last-child{border-bottom:0}
+.id-box small{font-size:12px;color:#536780}
+.id-box-line{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.id-box-line strong{font-size:15px;font-weight:730;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#1b304b}
+.copy-id{border:1px solid #d6e1f1;border-radius:7px;background:white;color:#1555b7;padding:8px 10px;font-weight:650;font-size:12px;min-height:36px;flex-shrink:0}
+.official-link{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:45px;margin:7px 0;padding:10px 12px;border:1px solid #d7e2f2;border-radius:8px;color:#1554b4;background:white;text-decoration:none;font-size:13px;font-weight:700;line-height:1.35}
+.official-link:hover{background:#f2f6ff;border-color:#a9c2ed}
+.official-link.primary-link{background:#155eef;color:#fff;border-color:#155eef}
+.official-link.primary-link:hover{background:#104ed0}
+.official-link .link-arrow{font-size:17px;flex-shrink:0;font-weight:400}
+.parcel-jump{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;background:#f8faff;border:1px solid #dde6f2;border-radius:9px;padding:12px;min-height:55px;width:100%;margin-top:8px;color:#1b385e}
+.parcel-jump strong{display:block;font-size:13px}
+.parcel-jump small{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:#546a85}
+.source-note{border:1px solid #dde5f0;background:#f7f9fc;color:#405673;border-radius:9px;padding:11px;font-size:12px;line-height:1.5;margin:9px 0}
+.source-note.warn{background:#fff9ec;border-color:#eadbb8;color:#6b501c}
+.source-label{display:block;font-size:11px;font-weight:600;color:#526b87;margin:8px 0}
+.tax-provider{border-bottom:1px solid #e2e9f3;padding:15px 0}
+.tax-provider:first-child{padding-top:0}
+.tax-provider:last-child{border-bottom:0}
+.tax-provider h3{margin:0 0 5px;color:#192e4d;font-size:15px}
+.tax-provider p{margin:6px 0 10px}
+.data-status{font-size:12px;font-weight:650;color:#536780}
+.data-status.ok{color:#146545}
+.data-status.error{color:#8a4e15}
+.inspector .query-empty p{font-size:12px;color:#435b78}
+.inspector .query-empty strong{font-size:14px}
+.inspector .inline-try{min-height:40px;font-size:12px}
+.parcel-panel details[open] summary{border-bottom:1px solid #e6edf4}
+.official-sources-grid{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.official-sources-grid a{font-size:12px;line-height:1.4;padding:5px 0;color:#1b55a9;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:780px){.inspector{width:100%;max-height:min(78dvh,760px);padding:16px 16px max(16px,env(safe-area-inset-bottom));}.parcel-tabs button{min-height:46px;font-size:12px}.id-box-line strong{font-size:14px}.parcel-kpi strong{font-size:18px!important}.official-link{min-height:48px}.inspector .detail-row{font-size:13px}}
+@media(max-width:350px){.parcel-tabs button{font-size:11px;padding:8px 1px}.inspector .parcel-kpi{padding:10px 7px}}
+@media(prefers-reduced-motion:reduce){.busy-dot{animation:none}}
 
 </style>
 </head>
@@ -44,10 +154,10 @@
         <div class="search-wrap">
           <label for="searchInput" class="sr-only">Buscar dirección, barrio, lugar o coordenadas en Córdoba Capital</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg>
-          <input id="searchInput" type="search" autocomplete="off" placeholder="Calle, altura, barrio o lugar..." aria-describedby="searchHelp" />
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Calle, barrio, cuenta o nomenclatura" aria-describedby="searchHelp" />
           <kbd class="search-shortcut">/</kbd>
         </div>
-        <div class="search-tip" id="searchHelp">Buscá solo dentro de Córdoba Capital.</div>
+        <div class="search-tip" id="searchHelp">Dirección, barrio, cuenta de Rentas o nomenclatura.</div>
         <div id="searchResults" class="search-results" hidden aria-label="Resultados de búsqueda" role="listbox"></div>
         <div class="side-scroll">
           <section class="side-section"><div class="section-title"><h2>Ir a un barrio</h2><button type="button" class="text-btn" id="allNeighborhoods">Ver todos</button></div>
@@ -69,7 +179,7 @@
           <section class="side-section sources-section"><div class="section-title"><h2>Fuentes de información</h2></div>
             <p>Los límites y datos no representan certificaciones catastrales. Consultá siempre los organismos oficiales.</p>
             <div id="sourceStatus" class="source-rows"></div>
-            <div class="sources-links"><a href="https://www.idecor.gob.ar/mapas-cordoba/" target="_blank" rel="noopener noreferrer">IDECOR ↗</a><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a></div>
+            <div class="sources-links"><a href="https://www.idecor.gob.ar/mapas-cordoba/" target="_blank" rel="noopener noreferrer">IDECOR ↗</a><a href="https://www.rentascordoba.gob.ar/" target="_blank" rel="noopener noreferrer">Rentas ↗</a><a href="https://geoportal.cordoba.gob.ar/" target="_blank" rel="noopener noreferrer">GeoPortal municipal ↗</a><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a></div>
           </section>
         </div>
         <div class="sidebar-footer"><span class="online-dot"></span> Córdoba Capital · Vista local <button id="resetFilters" class="footer-reset">Restablecer</button></div>
@@ -101,22 +211,24 @@
         </div>
         <div id="radiusBar" class="radius-bar" hidden><div class="radius-header"><strong>Análisis por radio</strong><button id="closeRadius" class="mini-close" aria-label="Cerrar herramienta radio">✕</button></div><p>Elegí el centro en el mapa y ajustá la distancia.</p><div class="radius-input"><input id="radiusSlider" type="range" min="100" max="3000" step="100" value="500" aria-label="Radio en metros" /><output id="radiusValue" for="radiusSlider">500 m</output></div><button id="analyzeRadius" class="primary-btn" disabled>Consultar puntos visibles</button><small>El recuento refleja solamente los datos OSM cargados, no un censo exhaustivo.</small></div>
         <section id="inspector" class="inspector" aria-label="Información del punto seleccionado" hidden>
-          <div class="inspector-header"><div><div class="eyebrow">CONSULTA DE UBICACIÓN</div><h2 id="inspectorTitle">Punto seleccionado</h2></div><button id="closeInspector" class="icon-btn" aria-label="Cerrar información">✕</button></div>
+          <div class="inspector-header"><div><div class="eyebrow">INFORMACIÓN DEL LUGAR</div><h2 id="inspectorTitle">Punto seleccionado</h2></div><button id="closeInspector" class="icon-btn" aria-label="Cerrar información">✕</button></div>
           <div id="inspectorAddress" class="inspector-address">Buscando dirección aproximada...</div>
           <div id="inspectorDetails" class="inspector-content"></div>
           <div class="inspector-actions"><button id="copyCoords" class="secondary-btn">Copiar coordenadas</button><button id="copyPointLink" class="primary-btn">Compartir punto</button></div>
-          <div class="external-actions"><a id="osmPointLink" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">Ver en OSM ↗</a><a href="https://www.idecor.gob.ar/mapas-cordoba/" target="_blank" rel="noopener noreferrer">Catastro oficial ↗</a></div>
+          <div class="external-actions"><a id="osmPointLink" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">Ver en OSM ↗</a><a href="https://mapascordoba.gob.ar/viewer/mapa/15" target="_blank" rel="noopener noreferrer">Catastro oficial ↗</a><a href="https://georeportes.mapascordoba.gob.ar/" target="_blank" rel="noopener noreferrer">GeoReporte ↗</a></div>
         </section>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
       </main>
     </div>
   </div>
-  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="dialog-top"><h2 id="helpTitle">Cómo usar Atlas Capital</h2><button id="closeHelp" class="icon-btn" aria-label="Cerrar ayuda">✕</button></div><p>Mapa centrado en la ciudad. Las capas se consultan sobre las fuentes públicas, cuando están disponibles.</p><dl><dt><kbd>/</kbd></dt><dd>Buscar calles y barrios</dd><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Acercar / alejar</dd><dt><kbd>R</kbd></dt><dd>Volver al centro</dd><dt><kbd>M</kbd></dt><dd>Medir distancia</dd><dt><kbd>Esc</kbd></dt><dd>Salir de la herramienta o cerrar panel</dd></dl><button id="dismissHelp" class="primary-btn full-width">Entendido</button></dialog>
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="dialog-top"><h2 id="helpTitle">Cómo usar Atlas Capital</h2><button id="closeHelp" class="icon-btn" aria-label="Cerrar ayuda">✕</button></div><p>Tocá una parcela en el mapa para ver su ficha catastral, aun sin activar la capa Parcelas. Los datos provienen de organismos públicos cuando sus servicios responden.</p><dl><dt><kbd>/</kbd></dt><dd>Buscar calles y barrios</dd><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Acercar / alejar</dd><dt><kbd>R</kbd></dt><dd>Volver al centro</dd><dt><kbd>M</kbd></dt><dd>Medir distancia</dd><dt><kbd>Esc</kbd></dt><dd>Salir de la herramienta o cerrar panel</dd></dl><button id="dismissHelp" class="primary-btn full-width">Entendido</button></dialog>
   <script>
 /* Public runtime configuration. Never place credentials or secrets here.
  * Replace demo endpoints with your own infrastructure before production use. */
 window.ATLAS_CONFIG = {
   idecorWmsUrl: 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/wms',
+  idecorParcelWmsUrl: 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wms',
+  idecorParcelWfsUrl: 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wfs',
   photonUrl: 'https://photon.komoot.io',
   overpassEndpoints: ['https://overpass.kumi.systems/api/interpreter'],
   wmsLayers: { parcel: '', urban: '' }
@@ -136,6 +248,8 @@ window.ATLAS_CONFIG = {
   const TILE_SIZE = 256, MIN_ZOOM = 11, MAX_ZOOM = 19;
   const CONFIG = window.ATLAS_CONFIG || {};
   const WMS_URL = CONFIG.idecorWmsUrl || 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/wms';
+  const PARCEL_WMS_URL = CONFIG.idecorParcelWmsUrl || 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wms';
+  const PARCEL_WFS_URL = CONFIG.idecorParcelWfsUrl || 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wfs';
   const PHOTON_URL = (CONFIG.photonUrl || 'https://photon.komoot.io').replace(/\/$/, '');
   const OVERPASS_ENDPOINTS = Array.isArray(CONFIG.overpassEndpoints) && CONFIG.overpassEndpoints.length ? CONFIG.overpassEndpoints : ['https://overpass.kumi.systems/api/interpreter'];
   const OFFICIAL_URL = 'https://www.idecor.gob.ar/mapas-cordoba/';
@@ -165,6 +279,7 @@ window.ATLAS_CONFIG = {
     { id: 'supermarket', name: 'Supermercados', subtitle: 'Comercios mapeados', icon: '▥', color: '#fff0e1', ink: '#b46d2f', type: 'osm', group: 'advanced', source: 'OpenStreetMap', osmTags: ['["shop"="supermarket"]'] },
     { id: 'museum', name: 'Museos', subtitle: 'Cultura', icon: '◈', color: '#f7eaff', ink: '#9656c9', type: 'osm', group: 'advanced', source: 'OpenStreetMap', osmTags: ['["tourism"="museum"]'] }
   ];
+  LAYERS.push(...[{"id":"occupation","name":"Ocupación del suelo","subtitle":"Altura, FOS, FOT y retiros","icon":"▤","color":"#f3edff","ink":"#7351ad","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"use","name":"Usos del suelo","subtitle":"Actividades y zonificación","icon":"▤","color":"#edf3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"subdivision","name":"Fraccionamiento","subtitle":"Lote mínimo y frente","icon":"▧","color":"#edf3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"heritage","name":"Patrimonio arquitectónico","subtitle":"Protecciones y catálogo","icon":"◈","color":"#f5edff","ink":"#7654a5","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"developments","name":"Urbanizaciones","subtitle":"Loteos autorizados o aprobados","icon":"▧","color":"#e8f5ef","ink":"#267650","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"order","name":"Ordenamiento territorial","subtitle":"Áreas y restricciones","icon":"▧","color":"#e8f5ef","ink":"#267650","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"landvalue","name":"Valor de tierra urbana","subtitle":"Estimación por año de estudio","icon":"▥","color":"#fff0e0","ink":"#8b561e","type":"wms","group":"advanced","source":"IDECOR"},{"id":"rentvalue","name":"Valor de alquileres urbanos","subtitle":"Estimación por m² y período","icon":"▥","color":"#fff0e0","ink":"#8b561e","type":"wms","group":"advanced","source":"IDECOR"},{"id":"neighborhood","name":"Barrios oficiales","subtitle":"Límites y denominaciones","icon":"▧","color":"#e8f1ff","ink":"#315ba0","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"cpc","name":"Centros de Participación Comunal","subtitle":"Jurisdicciones municipales","icon":"▧","color":"#e8f1ff","ink":"#315ba0","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"}]);
   const LAYER_BY_ID = Object.fromEntries(LAYERS.map(l => [l.id, l]));
   let state = {
     center: { ...ORIGIN }, zoom: 13, base: 'street', active: new Set(),
@@ -252,14 +367,14 @@ window.ATLAS_CONFIG = {
     const minX = -earth + x * size, maxX = minX + size, maxY = earth - y * size;
     return `${minX},${maxY - size},${maxX},${maxY}`;
   }
-  function wmsTileUrl(layerName, tx, ty, z) {
+  function wmsTileUrl(layerName, tx, ty, z, serviceUrl = WMS_URL) {
     const qs = new URLSearchParams({ SERVICE: 'WMS', VERSION: '1.1.1', REQUEST: 'GetMap', LAYERS: layerName, STYLES: '', SRS: 'EPSG:3857', FORMAT: 'image/png', TRANSPARENT: 'TRUE', WIDTH: '256', HEIGHT: '256', BBOX: bbox3857(tx, ty, z) });
-    return `${WMS_URL}?${qs}`;
+    return `${serviceUrl}?${qs}`;
   }
   function renderMap() {
     updateTiles(tiles, tileSets.base, [{ id: state.base, url: (x, y, z) => tileUrl(BASES[state.base].url, x, y, z) }]);
-    const activeWms = [...state.active].filter(id => LAYER_BY_ID[id]?.type === 'wms' && state.wmsCatalog[id]);
-    updateTiles(wms, tileSets.overlays, activeWms.map(id => ({ id, opacity: state.opacity[id] / 100, url: (x, y, z) => wmsTileUrl(state.wmsCatalog[id].name, x, y, z) })));
+    const activeWms = [...state.active].filter(id => LAYER_BY_ID[id]?.type === 'wms' && state.wmsCatalog[id] && (id !== 'parcel' || state.zoom >= 15));
+    updateTiles(wms, tileSets.overlays, activeWms.map(id => ({ id, opacity: state.opacity[id] / 100, url: (x, y, z) => wmsTileUrl(state.wmsCatalog[id].name, x, y, z, state.wmsCatalog[id].serviceUrl || WMS_URL) })));
     renderVector(); renderMarkers(); updateMapScale();
   }
   function polygonPaths(coordinates) {
@@ -286,6 +401,11 @@ window.ATLAS_CONFIG = {
       const c = project(state.radiusCenter); const lat = state.radiusCenter.lat, latDelta = state.radiusMeters / 111320;
       const edge = project({ lat: lat + latDelta, lng: state.radiusCenter.lng }); const pxR = Math.abs(edge.y - c.y);
       html += `<circle cx="${c.x}" cy="${c.y}" r="${pxR}" fill="#1e5eff" fill-opacity=".12" stroke="#1d5ce3" stroke-width="2" stroke-dasharray="5 5"/><circle cx="${c.x}" cy="${c.y}" r="5" fill="white" stroke="#185ced" stroke-width="2.5"/>`;
+    }
+    const selectedGeometry=inspectorSession?.parcel?.records?.[inspectorSession.selectedRecord||0]?.geometry;
+    if(selectedGeometry&&['Polygon','MultiPolygon'].includes(selectedGeometry.type)){
+      const parts=polygonPaths(selectedGeometry.type==='Polygon'?[selectedGeometry.coordinates]:selectedGeometry.coordinates);
+      if(parts.length)html+='<path d="'+parts.join(' ')+'" fill="#155eef" fill-opacity=".16" stroke="#1454d8" stroke-width="2.5" fill-rule="evenodd"/>';
     }
     svg.innerHTML = html;
   }
@@ -425,7 +545,7 @@ window.ATLAS_CONFIG = {
     ];
     $('sourceStatus').innerHTML = statuses.map(([n, s, cls]) => `<div class="source-row"><span><i class="source-dot ${cls}"></i>${n}</span><span>${s}</span></div>`).join('');
   }
-  async function discoverWms() {
+  async function discoverWmsLegacy() {
     state.wmsStatus = 'pending'; updateSourceUI();
     try {
       const url = WMS_URL + '?service=WMS&version=1.1.1&request=GetCapabilities';
@@ -444,14 +564,15 @@ window.ATLAS_CONFIG = {
         if (id === 'parcel') return /parcel/.test(text) ? (isCity ? 90 : 45) + (isUrban ? 8 : 0) - (/rural|interior|unquillo/.test(text) ? 20 : 0) : -1;
         return /zonificacion|planeamiento|uso.s?.del?.suelo|ocupacion.del.suelo|normativa.urbana/.test(text) ? (isCity ? 110 : -1) : -1;
       };
-      for (const id of ['parcel', 'urban']) {
+      state.wmsCatalog.parcel = { name: 'parcelas', title: 'Parcelario provincial', serviceUrl: PARCEL_WMS_URL };
+      for (const id of ['urban']) {
         const explicit = CONFIG.wmsLayers?.[id];
         if (explicit) { const exact = catalog.find(c => c.name === explicit); if (exact) { state.wmsCatalog[id] = exact; continue; } }
         const candidates = catalog.map(c => ({ ...c, points: score(c, id) })).filter(c => c.points > 0).sort((a, b) => b.points - a.points);
         if (candidates.length) state.wmsCatalog[id] = candidates[0];
       }
       state.wmsStatus = 'ok'; renderMap(); updateLayerUI();
-    } catch (e) { state.wmsStatus = 'error'; console.warn('[Atlas] IDECOR GetCapabilities:', e.message); updateLayerUI(); }
+    } catch (e) { state.wmsStatus = 'error'; state.wmsCatalog.parcel = { name: 'parcelas', title: 'Parcelario provincial', serviceUrl: PARCEL_WMS_URL }; renderMap(); console.warn('[Atlas] IDECOR GetCapabilities:', e.message); updateLayerUI(); }
     updateSourceUI();
   }
   async function timedFetch(url, options = {}, timeoutMs = 14000) {
@@ -572,12 +693,12 @@ window.ATLAS_CONFIG = {
       state.geocodeStatus = 'error'; updateSourceUI(); showSearchMessage('La búsqueda no respondió. Usá los accesos a barrios o ingresá coordenadas.', 'search-empty');
     }
   }
-  const searchDebounced = sleepDebounce(searchPlaces, 700);
+  const searchDebounced = sleepDebounce(q=>searchV3(q), 700);
   function wireSearch() {
     $('searchInput').addEventListener('input', e => searchDebounced(e.target.value));
     $('searchInput').addEventListener('keydown', e => {
       if (e.key === 'Escape') { hideSearch(); $('searchInput').blur(); }
-      if (e.key === 'Enter') { e.preventDefault(); const btn = $('searchResults').querySelector('.search-result'); if (btn) btn.click(); else searchPlaces(e.target.value); }
+      if (e.key === 'Enter') { e.preventDefault(); const btn = $('searchResults').querySelector('.search-result'); if (btn) btn.click(); else searchV3(e.target.value); }
     });
     document.addEventListener('pointerdown', e => { if (!e.target.closest('.search-wrap,.search-results')) hideSearch(); });
   }
@@ -598,46 +719,215 @@ window.ATLAS_CONFIG = {
       geocodeCache.set(key, value); return value;
     } catch { return 'No se pudo consultar una dirección. Las coordenadas siguen disponibles.'; }
   }
-  async function wmsPointInfo(point) {
-    if (!state.active.has('parcel') || !state.wmsCatalog.parcel) return null;
-    const { w, h } = dimensions(), c = world(state.center.lat, state.center.lng, state.zoom), scale = 2 * Math.PI * 6378137 / (TILE_SIZE * 2 ** state.zoom);
-    const minX = (c.x - w / 2 - world(0, -180, state.zoom).x) * scale - 20037508.342789244;
-    const maxX = minX + w * scale;
-    const maxY = 20037508.342789244 - (c.y - h / 2) * scale; const minY = maxY - h * scale;
-    const p = project(point);
-    const qs = new URLSearchParams({ SERVICE: 'WMS', VERSION: '1.1.1', REQUEST: 'GetFeatureInfo', LAYERS: state.wmsCatalog.parcel.name, QUERY_LAYERS: state.wmsCatalog.parcel.name, INFO_FORMAT: 'application/json', SRS: 'EPSG:3857', WIDTH: String(Math.round(w)), HEIGHT: String(Math.round(h)), X: String(Math.round(p.x)), Y: String(Math.round(p.y)), BBOX: `${minX},${minY},${maxX},${maxY}`, FEATURE_COUNT: '3' });
-    try { const r = await timedFetch(`${WMS_URL}?${qs}`, {}, 8500); if (!r.ok) return null; const data = await r.json(); return data.features?.[0]?.properties || null; } catch { return null; }
+  // Each click queries the source directly, even when the parcel overlay is hidden.
+  // Geoserver WMS GetFeatureInfo is tried first, and WFS provides a second route.
+  // Query a small window around the exact point, not a wide-area approximate lookup.
+  function pointQueryParams(point, layer) {
+    const d = 0.0003;
+    const qs = new URLSearchParams({ SERVICE: 'WMS', VERSION: '1.1.1', REQUEST: 'GetFeatureInfo',
+      LAYERS: layer, QUERY_LAYERS: layer, STYLES: '', FORMAT: 'image/png',
+      INFO_FORMAT: 'application/json', SRS: 'EPSG:4326', WIDTH: '101', HEIGHT: '101',
+      X: '50', Y: '50', FEATURE_COUNT: '12', BUFFER: '0',
+      BBOX: [point.lng-d, point.lat-d, point.lng+d, point.lat+d].join(',') });
+    return qs;
+  }
+  function matchPointOnRing(point, ring) {
+    let inside = false; const x = point.lng, y = point.lat;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[i], b = ring[j];
+      if (a && b && ((a[1] > y) !== (b[1] > y)) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+    }
+    return inside;
+  }
+  function pointInGeometry(point, geo) {
+    if (!geo || !geo.coordinates) return null;
+    const polys = geo.type === 'Polygon' ? [geo.coordinates] : geo.type === 'MultiPolygon' ? geo.coordinates : [];
+    if (!polys.length) return null;
+    return polys.some(poly => poly.length && matchPointOnRing(point, poly[0]) && !poly.slice(1).some(r => matchPointOnRing(point, r)));
+  }
+  function orderFeatures(point, items) {
+    const features = Array.isArray(items) ? items.filter(f => f && typeof f.properties === 'object' && f.properties) : [];
+    return features.sort((a, b) => (pointInGeometry(point, b.geometry) === true ? 1 : 0) - (pointInGeometry(point, a.geometry) === true ? 1 : 0));
+  }
+  async function wmsFeatureInfo(point, serviceUrl, name) {
+    const response = await timedFetch(serviceUrl + '?' + pointQueryParams(point, name), {}, 9500);
+    if (!response.ok) throw Error('Respuesta ' + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data.features)) throw Error('El servicio no devolvió objetos GeoJSON');
+    return orderFeatures(point, data.features);
+  }
+  async function wfsParcelInfo(point) {
+    const d = 0.00004;
+    const bbox = [point.lng-d, point.lat-d, point.lng+d, point.lat+d].map(x => x.toFixed(7)).join(',');
+    const qs = new URLSearchParams({ SERVICE: 'WFS', VERSION: '1.0.0', REQUEST: 'GetFeature',
+      typeName: 'idecor:parcelas', outputFormat: 'application/json', maxFeatures: '12',
+      srsName: 'EPSG:4326', CQL_FILTER: `BBOX(geom,${bbox},'EPSG:4326')` });
+    const response = await timedFetch(PARCEL_WFS_URL + '?' + qs, {}, 9500);
+    if (!response.ok) throw Error('Respuesta ' + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data.features)) throw Error('El servicio no devolvió objetos GeoJSON');
+    const features = orderFeatures(point, data.features);
+    const covering = features.filter(f => pointInGeometry(point, f.geometry) === true);
+    return covering.length ? covering : features;
+  }
+  async function queryParcel(point) {
+    let firstError = null, wmsAnswered = false;
+    try {
+      const records = await wmsFeatureInfo(point, PARCEL_WMS_URL, 'parcelas');
+      wmsAnswered = true;
+      if (records.length) return { status: 'ok', records, source: 'WMS' };
+    } catch (e) { firstError = e; }
+    try {
+      const records = await wfsParcelInfo(point);
+      return { status: records.length ? 'ok' : 'empty', records, source: 'WFS' };
+    } catch (e) {
+      return { status: wmsAnswered ? 'empty' : 'error', records: [], error: firstError?.message || e.message };
+    }
+  }
+  const keyOf = (name) => normalize(name).replace(/[^a-z0-9]/g, '');
+  const FIELD_LABELS = {
+    nomenclatura:'Nomenclatura catastral', desigoficial:'Designación oficial', numerocta:'Número de cuenta', nrcuenta:'Número de cuenta', nrocuenta:'Número de cuenta', numerocuenta:'Número de cuenta', cuenta:'Número de cuenta',
+    tipo:'Tipo de inmueble', tipoavaluacion:'Tipo de valuación', tipovaluacion:'Tipo de valuación', estado:'Estado del inmueble',
+    superficie:'Superficie', superficieterreno:'Superficie del terreno', superficietierraurbana:'Superficie de tierra urbana', superficietierrarural:'Superficie de tierra rural', superficieedificada:'Superficie edificada', superficieconstruida:'Superficie construida',
+    valuacion:'Valuación fiscal', valuaciontotal:'Valuación fiscal total', valuaciontierra:'Valuación de la tierra', valuacionmejoras:'Valuación de mejoras',
+    fechacreacion:'Fecha de creación', zonificacion:'Zonificación', fos:'FOS', fot:'FOT', alturamaxima:'Altura máxima'
+  };
+  const PRIVATE_FIELDS = /(^|_)(dni|cuit|cuil|titular|propietario|apellido|correo|email|telefono|phone|password|token|geom|geometry|bbox|wkt)(_|$)/i;
+  function displayLabel(name) {
+    return FIELD_LABELS[keyOf(name)] || String(name).replaceAll('_',' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, x => x.toUpperCase());
+  }
+  function readable(value) {
+    if (value === null || value === undefined || value === '') return 'Sin dato';
+    if (typeof value === 'boolean') return value ? 'Sí' : 'No';
+    if (typeof value === 'number') return Number.isFinite(value) ? value.toLocaleString('es-AR',{maximumFractionDigits:2}) : 'Sin dato';
+    return String(value).slice(0, 240);
+  }
+  function field(props, ...candidates) {
+    if (!props) return null;
+    const lookup = Object.fromEntries(Object.entries(props).map(([k,v]) => [keyOf(k),v]));
+    for (const candidate of candidates) {
+      const value = lookup[keyOf(candidate)];
+      if (value !== null && value !== '' && value !== undefined) return value;
+    }
+    return null;
+  }
+  function numberFrom(value) {
+    if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim().replace(/\s/g, '');
+    if (!/^[-\d.,]+$/.test(trimmed)) return null;
+    const parsed = Number(trimmed.replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  function areaString(value) {
+    const n = numberFrom(value);
+    return n !== null ? `${n.toLocaleString('es-AR',{maximumFractionDigits:2})} m²` : value == null ? 'No informada' : readable(value);
+  }
+  function moneyString(value) {
+    const n = numberFrom(value);
+    return n !== null ? `ARS ${n.toLocaleString('es-AR',{maximumFractionDigits:0})}` : value == null ? 'No informada' : readable(value);
+  }
+  function detailRow(label, val) { return `<div class="detail-row"><span>${safe(label)}</span><strong>${safe(val)}</strong></div>`; }
+  function fullSourceDetails(props, title, omit = []) {
+    const ignored = new Set(omit.map(keyOf));
+    const entries = Object.entries(props || {}).filter(([k,v]) => v != null && v !== '' && typeof v !== 'object' && !PRIVATE_FIELDS.test(k) && !ignored.has(keyOf(k)));
+    if (!entries.length) return '';
+    return `<details class="source-details"><summary>${safe(title)} <span>${entries.length} campos</span></summary><div class="details-table">${entries.map(([k,v]) => detailRow(displayLabel(k), readable(v))).join('')}</div></details>`;
+  }
+  function kpi(label, value, suffix = '') {
+    return `<div class="parcel-kpi"><small>${safe(label)}</small><strong>${safe(value)}</strong>${suffix ? `<span>${safe(suffix)}</span>` : ''}</div>`;
   }
   let lastInspectorId = 0;
-  function detailRow(label, val) { return `<div class="detail-row"><span>${safe(label)}</span><strong>${safe(val)}</strong></div>`; }
-  async function inspectPoint(point, feature = null) {
-    state.selected = { lat: point.lat, lng: point.lng }; const id = ++lastInspectorId;
-    $('inspector').hidden = false;
-    $('inspectorTitle').textContent = feature?.name || 'Punto seleccionado';
-    $('inspectorAddress').textContent = 'Consultando dirección aproximada…';
-    $('osmPointLink').href = `https://www.openstreetmap.org/?mlat=${point.lat.toFixed(6)}&mlon=${point.lng.toFixed(6)}#map=17/${point.lat.toFixed(6)}/${point.lng.toFixed(6)}`;
-    let content = detailRow('Latitud', formatCoord(point.lat)) + detailRow('Longitud', formatCoord(point.lng));
-    if (feature) {
-      content += detailRow('Fuente', 'OpenStreetMap') + detailRow('Categoría', LAYER_BY_ID[feature.type].name);
-      if (feature.tags.addr_street) content += detailRow('Calle', feature.tags.addr_street);
-      if (feature.tags.addr_housenumber) content += detailRow('Altura', feature.tags.addr_housenumber);
-      if (feature.tags.phone) content += detailRow('Teléfono publicado', feature.tags.phone);
-      if (feature.tags.website && /^https?:\/\//i.test(feature.tags.website)) content += detailRow('Web publicada', feature.tags.website.slice(0, 55));
-    }
-    $('inspectorDetails').innerHTML = content;
-    renderMarkers(); updatePermalink();
-    if (!feature) {
-      const properties = await wmsPointInfo(point);
-      if (id === lastInspectorId && properties) {
-        const matched = Object.entries(properties).filter(([k, v]) => /nomencl|cuenta|superficie|valuaci|tipo|estado|parcela/i.test(k) && ['string','number'].includes(typeof v)).slice(0, 7);
-        if (matched.length) $('inspectorDetails').innerHTML += `<div class="eyebrow" style="margin-top:15px">CATASTRO · IDECOR</div>${matched.map(([k,v]) => detailRow(k.replaceAll('_',' '), v)).join('')}`;
+  let inspectorSession = null;
+  function renderInspector() {
+    const session = inspectorSession;
+    if (!session || session.id !== lastInspectorId) return;
+    const { point, feature, parcel, planning } = session;
+    const record = parcel.records?.[session.selectedRecord || 0] || null;
+    const props = record?.properties || {};
+    let html = '';
+    if (parcel.status === 'loading') {
+      html += '<div class="query-status" role="status"><span class="busy-dot"></span> Consultando el Catastro de Córdoba…</div>';
+    } else if (parcel.status === 'ok' && record) {
+      const n = field(props, 'Nomenclatura', 'desig_oficial','designacion_oficial');
+      const account = field(props, 'Nro_Cuenta','NroCuenta','Numero_Cuenta','cuenta');
+      const type = field(props, 'Tipo','Tipo_Parcela');
+      const occupation = field(props, 'Estado','Estado_Ocupacion','Situacion');
+      const land = field(props, 'Superficie_Terreno','Superficie_Tierra_Urbana','Superficie_Tierra_Rural','sup_terreno');
+      const built = field(props, 'Superficie_Edificada','Superficie_Construida','sup_edificada');
+      const valuation = field(props, 'Valuacion_Total','Valuacion','valuacion_total');
+      const taxLand = field(props, 'Valuacion_Tierra');
+      const taxImprove = field(props, 'Valuacion_Mejoras');
+      const valuationType = field(props, 'Tipo_Valuacion');
+      const creation = field(props, 'Fecha_Creacion');
+      const publicStatus = occupation || type || 'Parcela identificada';
+      html += `<div class="source-banner"><span class="source-verified">IDECOR · Catastro provincial</span><span>Información consultada</span></div>`;
+      html += `<div class="parcel-ident"><span class="parcel-badge">${safe(publicStatus)}</span>${type && occupation ? `<span class="parcel-subtype">${safe(type)}</span>` : ''}</div>`;
+      if (parcel.records.length > 1) html += `<label class="parcel-multi">${parcel.records.length} registros en este punto<select id="parcelRecordSelect" aria-label="Elegir unidad o registro catastral">${parcel.records.map((r,i) => `<option value="${i}" ${i === (session.selectedRecord || 0) ? 'selected' : ''}>${safe(field(r.properties,'Nomenclatura','Nro_Cuenta') || `Registro ${i+1}`)}</option>`).join('')}</select></label>`;
+      html += `<div class="parcel-kpis">${kpi('Superficie del terreno', areaString(land))}${kpi('Superficie edificada',areaString(built))}${kpi('Valuación fiscal',moneyString(valuation),'No es precio de venta')}</div>`;
+      html += `<div class="info-section"><h3>Identificación del inmueble</h3>${detailRow('Nomenclatura catastral',n == null ? 'No informada' : readable(n))}${detailRow('Número de cuenta',account == null ? 'No informado' : readable(account))}${valuationType != null ? detailRow('Tipo de valuación',readable(valuationType)) : ''}</div>`;
+      if (taxLand != null || taxImprove != null || creation != null) {
+        html += `<div class="info-section"><h3>Más información</h3>${taxLand != null ? detailRow('Valuación de tierra',moneyString(taxLand)) : ''}${taxImprove != null ? detailRow('Valuación de mejoras',moneyString(taxImprove)) : ''}${creation != null ? detailRow('Fecha de creación registrada',readable(creation)) : ''}</div>`;
       }
+      html += fullSourceDetails(props,'Todos los atributos publicados por Catastro');
+      html += '<p class="source-disclaimer">Datos catastrales informativos. La valuación fiscal no equivale al valor de mercado ni acredita titularidad. Confirmá la situación legal y urbanística en los organismos oficiales.</p>';
+      $('inspectorTitle').textContent = feature?.name || 'Parcela catastral';
+    } else {
+      const down = parcel.status === 'error';
+      html += `<div class="query-empty"><strong>${down ? 'Catastro no disponible en este momento' : 'No se identificó una parcela en este punto'}</strong><p>${down ? 'El servicio de IDECOR no respondió. La ubicación sigue disponible y podés abrir el mapa oficial para contrastar los datos.' : 'Puede ser una calle, espacio público o una zona sin datos publicados. Probá tocar el interior de un lote con más zoom.'}</p><button class="inline-try" type="button" id="retryParcel">Reintentar consulta</button></div>`;
     }
-    const address = await reverseGeocode(point);
-    if (id === lastInspectorId) $('inspectorAddress').textContent = address.split(',').slice(0, 4).join(',');
+    if (planning.status === 'loading') html += '<div class="planning-status">Consultando zonificación visible…</div>';
+    if (planning.status === 'ok' && planning.records?.length) {
+      const data = planning.records[0].properties || {};
+      const zone = field(data,'zonificacion','zona','codigo','nombre');
+      html += `<div class="info-section"><h3>Planeamiento urbano · capa activa</h3>${zone != null ? detailRow('Zona',readable(zone)) : ''}${fullSourceDetails(data,'Datos normativos de la capa')}</div>`;
+      html += '<p class="source-disclaimer">La cartografía de planeamiento es orientativa: contrastá con la normativa municipal vigente.</p>';
+    }
+    if (feature) {
+      const tags = feature.tags || {};
+      html += `<div class="info-section"><h3>${safe(LAYER_BY_ID[feature.type]?.name || 'Punto de interés')} · OpenStreetMap</h3>${detailRow('Nombre',feature.name || 'Sin nombre')}${tags.addr_street ? detailRow('Calle',tags.addr_street) : ''}${tags.addr_housenumber ? detailRow('Número',tags.addr_housenumber) : ''}${tags.phone ? detailRow('Teléfono publicado',tags.phone) : ''}${tags.website && /^https?:\/\//i.test(tags.website) ? detailRow('Sitio web',tags.website.slice(0,75)) : ''}</div>`;
+    }
+    const nearby = state.osmFeatures.filter(f => state.active.has(f.type) && distance(point,f) < 250 && (!feature || f.id !== feature.id));
+    if (nearby.length) {
+      const counts = Object.entries(nearby.reduce((acc,f) => { const name=LAYER_BY_ID[f.type]?.name || f.type; acc[name]=(acc[name]||0)+1;return acc; },{}));
+      html += `<div class="info-section"><h3>En un radio de 250 m</h3>${counts.map(([k,v]) => detailRow(k,String(v))).join('')}<p class="source-disclaimer">Solo puntos cargados de OpenStreetMap y capas que activaste; no representa un censo exhaustivo.</p></div>`;
+    }
+    html += `<details class="source-details"><summary>Ubicación exacta y referencias</summary><div class="details-table">${detailRow('Latitud',formatCoord(point.lat))}${detailRow('Longitud',formatCoord(point.lng))}${detailRow('Catastro', 'IDECOR · Córdoba')}${feature ? detailRow('Puntos de interés','OpenStreetMap') : ''}</div></details>`;
+    $('inspectorDetails').innerHTML = html;
+  }
+  async function inspectPointLegacy(point, feature = null) {
+    state.selected = { lat: point.lat, lng: point.lng };
+    const id = ++lastInspectorId;
+    inspectorSession = { id, point, feature, selectedRecord: 0, parcel: { status: 'loading', records: [] }, planning: { status: state.active.has('urban') && state.wmsCatalog.urban ? 'loading' : 'inactive', records: [] } };
+    $('inspector').hidden = false;
+    $('inspector').scrollTop = 0;
+    $('inspectorTitle').textContent = feature?.name || 'Consultando parcela…';
+    $('inspectorAddress').textContent = 'Buscando dirección aproximada…';
+    $('osmPointLink').href = `https://www.openstreetmap.org/?mlat=${point.lat.toFixed(6)}&mlon=${point.lng.toFixed(6)}#map=17/${point.lat.toFixed(6)}/${point.lng.toFixed(6)}`;
+    renderInspector(); renderMarkers(); updatePermalink();
+    queryParcel(point).then(data => {
+      if (id !== lastInspectorId || !inspectorSession) return;
+      inspectorSession.parcel = data; renderInspector();
+    }).catch(() => {
+      if (id !== lastInspectorId || !inspectorSession) return;
+      inspectorSession.parcel = { status:'error', records: [] }; renderInspector();
+    });
+    if (inspectorSession.planning.status === 'loading') {
+      const layer = state.wmsCatalog.urban;
+      wmsFeatureInfo(point, layer.serviceUrl || WMS_URL, layer.name).then(records => {
+        if (id !== lastInspectorId || !inspectorSession) return;
+        inspectorSession.planning = { status: records.length ? 'ok' : 'empty', records }; renderInspector();
+      }).catch(() => {
+        if (id !== lastInspectorId || !inspectorSession) return;
+        inspectorSession.planning = { status: 'error', records: [] }; renderInspector();
+      });
+    }
+    reverseGeocode(point).then(address => {
+      if (id === lastInspectorId) $('inspectorAddress').textContent = address.split(',').slice(0,4).join(',');
+    });
   }
   function clearSelection() {
-    state.selected = null; state.measurement = []; state.radiusCenter = null; $('inspector').hidden = true;
+    ++lastInspectorId; inspectorSession = null; state.selected = null; state.measurement = []; state.radiusCenter = null; $('inspector').hidden = true;
     $('measurementPill').hidden = true; $('analyzeRadius').disabled = true;
     renderMap(); updatePermalink();
   }
@@ -745,9 +1035,10 @@ window.ATLAS_CONFIG = {
     $('homeLink').onclick = e => { e.preventDefault(); centerMap(ORIGIN.lat, ORIGIN.lng, 13); };
     $('resetFilters').onclick = () => { state.active.clear(); clearSelection(); chooseTool('inspect'); updateLayerUI(); centerMap(ORIGIN.lat, ORIGIN.lng, 13); };
     $('clearLayers').onclick = () => { state.active.clear(); state.osmFeatures = []; state.osmLastKey = ''; updateLayerUI(); renderMap(); updatePermalink(); };
+    wireParcelV3();
     $('copyCoords').onclick = () => state.selected && copyText(`${formatCoord(state.selected.lat)}, ${formatCoord(state.selected.lng)}`);
     $('copyPointLink').onclick = () => { if (state.selected) copyText(createPermalink()); };
-    $('closeInspector').onclick = () => { state.selected = null; $('inspector').hidden = true; renderMarkers(); updatePermalink(); };
+    $('closeInspector').onclick = () => { ++lastInspectorId; inspectorSession = null; state.selected = null; $('inspector').hidden = true; renderMarkers(); updatePermalink(); };
     const dlg = $('helpDialog'); $('helpButton').onclick = () => dlg.showModal(); $('closeHelp').onclick = $('dismissHelp').onclick = () => dlg.close();
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') { hideSearch(); closeMobileMenu(); if (dlg.open) dlg.close(); if (state.tool !== 'inspect') chooseTool('inspect'); return; }
@@ -759,8 +1050,421 @@ window.ATLAS_CONFIG = {
       if (e.key.toLowerCase() === 'm') chooseTool('measure');
     });
   }
+
+  // The application only uses public map-service endpoints. Payment and account statements stay on official portals.
+  const OFFICIAL = Object.freeze({
+    tax:"https://www.rentascordoba.gob.ar/emisiontributaria/ver-y-pagar/inmobiliario",
+    taxHome:"https://www.rentascordoba.gob.ar/",
+    taxHelp:"https://cms.rentascordoba.gob.ar/ca/impuesto-inmobiliario/",
+    taxServices:"https://www.rentascordoba.gob.ar/gestiones/",
+    taxMapInfo:"https://www.idecor.gob.ar/conoces-el-mapa-inmobiliario-cumplidor/",
+    municipalTax:"https://tributariomuni.cordoba.gob.ar/",
+    municipalCad:"https://cordoba.gob.ar/catastro/",
+    municipalMap:"https://inteligenciaterritorial.cordoba.gob.ar/portal/apps/experiencebuilder/experience/?id=97eea06dbf01443d96bbd411fab8b832",
+    municipalPlans:"https://solucionesgis.cordoba.gob.ar/parcelarios/",
+    municipalPlanning:"https://gobiernoabierto.cordoba.gob.ar/data/datos-abiertos/categoria/geografia-y-mapas/planeamiento-urbano/3011",
+    municipalOpenCad:"https://gobiernoabierto.cordoba.gob.ar/data/datos-abiertos/categoria/urbanismo-y-territorio/catastro/164",
+    municipalData:"https://gobiernoabierto.cordoba.gob.ar/data/datos-abiertos",
+    municipalGeo:"https://geoportal.cordoba.gob.ar/",
+    municipalProcedures:"https://guiadetramites.cordoba.gob.ar/",
+    municipalWorks:"https://cordoba.gob.ar/obras-privadas-digital-faqs/",
+    cadastralCheck:"https://www.catastrocordoba.gob.ar/ca/chequea-los-datos-de-tu-inmueble/",
+    cadastralReport:"https://visualizadorcatastral.cba.gov.ar/",
+    cadastralCert:"https://www.catastrocordoba.gob.ar/certificado-de-valuaciones/",
+    cadastralMap:"https://mapascordoba.gob.ar/viewer/",
+    geoReport:"https://georeportes.mapascordoba.gob.ar/",
+    rentValues:"https://www.idecor.gob.ar/mapas/mapa-valor-de-alquileres-urbanos-2026/",
+    landValues:"https://www.idecor.gob.ar/red-omi/"
+  });
+  const EXTRA = [
+    {id:'fiscal',name:'Situación fiscal cartográfica',topic:'rentas',re:/inmobiliario.{0,25}cumplidor|parcelas.{0,25}deuda|deuda.{0,25}inmobiliaria|inmobiliaria.{0,25}deuda|estado.{0,20}pago.{0,20}inmob/,city:false,link:OFFICIAL.taxMapInfo},
+    {id:'occupation',name:'Ocupación y edificabilidad',topic:'municipal',re:/ocupacion.{0,20}suelo|ocupacion.{0,20}urbana|edificabilidad/,city:true,link:OFFICIAL.municipalPlanning},
+    {id:'use',name:'Uso del suelo',topic:'municipal',re:/usos?.{0,12}(?:del.{0,3})?suelo|normativa.{0,15}usos?/,city:true,link:OFFICIAL.municipalPlanning},
+    {id:'subdivision',name:'Fraccionamiento de parcelas',topic:'municipal',re:/fraccionamiento/,city:true,link:OFFICIAL.municipalPlanning},
+    {id:'heritage',name:'Patrimonio arquitectónico',topic:'municipal',re:/patrimonio.{0,25}arquitect|patrimonio.{0,20}urbano/,city:true,link:OFFICIAL.municipalPlanning},
+    {id:'developments',name:'Urbanizaciones y loteos',topic:'municipal',re:/urbanizacion.{0,35}(?:autoriz|aprob)|loteos?.{0,25}(?:autoriz|aprob)|urbanizaciones.{0,12}loteos/,city:true,link:OFFICIAL.municipalPlanning},
+    {id:'order',name:'Ordenamiento territorial',topic:'municipal',re:/bases.{0,20}ordenamiento|ordenamiento.{0,20}(?:urbano|territorial)|zonificacion.{0,20}urbana/,city:true,link:OFFICIAL.municipalPlanning},
+    {id:'neighborhood',name:'Barrio oficial',topic:'entorno',re:/barrios?/,city:true,link:OFFICIAL.municipalGeo},
+    {id:'cpc',name:'Jurisdicción de CPC',topic:'entorno',re:/centros?.{0,20}participacion.{0,15}comunal|(?:^|[\s:_-])cpc(?:[\s:_-]|$)/,city:true,link:OFFICIAL.municipalGeo},
+    {id:'landvalue',name:'Valor estimado de tierra urbana',topic:'entorno',re:/valor.{0,25}tierra.{0,15}urbana|vut.{0,12}urbana/,city:false,link:OFFICIAL.landValues},
+    {id:'rentvalue',name:'Valor estimado de alquileres',topic:'entorno',re:/valor.{0,25}alquileres?.{0,15}urban|alquileres?.{0,15}urban/,city:false,link:OFFICIAL.rentValues}
+  ];
+  const MUNICIPAL_ALIASES=[
+    ['Zona / código',['zona','zonificacion','cod_zona','codigo','zona_codigo','subzona']],
+    ['Denominación',['denominacion','nombre_zona','nombre','descripcion']],
+    ['Ordenanza',['ordenanza','nro_ordenanza','ordenanza_numero','normativa','ord']],
+    ['Uso dominante',['uso_dominante','usodominante','uso_principal','uso']],
+    ['Usos complementarios',['uso_complementario','usos_complementarios','usos_permitidos','actividades_habilitadas']],
+    ['Usos no admitidos',['usos_no_admitidos','actividades_no_admitidas','uso_prohibido']],
+    ['Altura máxima',['altura_maxima','altura_max','alt_max','altura']],
+    ['FOS · ocupación del terreno',['fos','f_o_s','factor_ocupacion_suelo']],
+    ['FOT · ocupación total',['fot','f_o_t','factor_ocupacion_total']],
+    ['Frente mínimo',['frente_minimo','frente_min','frente']],
+    ['Superficie mínima',['superficie_minima','sup_minima','sup_min','lote_minimo']],
+    ['Retiro de frente',['retiro_frente','retiro_frontal','retiro_minimo']],
+    ['Retiros laterales',['retiro_lateral','retiros_laterales']],
+    ['Retiro de fondo',['retiro_fondo','retiro_posterior']],
+    ['Estado de la urbanización',['estado','estado_tramite','estado_urbanizacion']],
+    ['Expediente',['expediente','nro_expediente']],
+    ['Nombre comercial',['nombre_comercial']],
+    ['Cantidad de lotes',['cantidad_lotes','cant_lotes','lotes']],
+    ['Cantidad de viviendas',['cantidad_viviendas','cant_viviendas','viviendas']]
+  ];
+  const ACCOUNT_FIELDS=['Nro_Cuenta','NroCuenta','Numero_Cuenta','numerocta','nro_cta','nrocta','cuenta','numero_de_cuenta','nro_de_cuenta','num_cuenta','nro_cta_rentas','cuenta_rentas','nrocuenta'];
+  const NOM_FIELDS=['Nomenclatura','nomenclatura_catastral','desig_oficial','designacion_oficial','nomencla','nomen','nomenc','nomenclatura_provincial','nomenclat'];
+  const FIELD_EXTRA={
+    nrocta:'Número de cuenta Rentas',numcuenta:'Número de cuenta Rentas',nroctarentas:'Número de cuenta Rentas',cuentarentas:'Número de cuenta Rentas',numerodecuenta:'Número de cuenta Rentas',
+    nomenclaturacatastral:'Nomenclatura catastral provincial',nomencla:'Nomenclatura catastral',superficietierra:'Superficie de tierra',supterreno:'Superficie del terreno',supterr:'Superficie del terreno',supedif:'Superficie edificada',supedificada:'Superficie edificada',supconstruida:'Superficie construida',
+    valtotal:'Valuación fiscal total',valtierrra:'Valuación de tierra',valtierra:'Valuación de tierra',valmejoras:'Valuación de mejoras',tipoval:'Tipo de valuación',
+    distrito:'Distrito catastral',circunscripcion:'Circunscripción',seccion:'Sección',manzana:'Manzana',parcela:'Parcela',ph:'Unidad PH',codzona:'Código de zona',altmax:'Altura máxima',
+    frente:'Frente',supmin:'Superficie mínima',frentemin:'Frente mínimo',retirofrente:'Retiro de frente',retirolateral:'Retiro lateral',retirofondo:'Retiro de fondo'
+  };
+  function digits(v){const x=String(v??'').trim();return /^[\d .-]+$/.test(x)?x.replace(/\D/g,''):'';}
+  function accountId(props){const v=field(props,...ACCOUNT_FIELDS);const a=digits(v);return a.length===12?a:'';}
+  function nomenId(props){const v=field(props,...NOM_FIELDS);const a=digits(v);return a.length>=16&&a.length<=21?a:'';}
+  function municipalId(props){
+    const n=nomenId(props);
+    if(!n.startsWith('110101')||n.length<16)return null;
+    const base=n.slice(6,16),ph=n.slice(16);
+    return {digits:base,display:[base.slice(0,2),base.slice(2,4),base.slice(4,7),base.slice(7,10)].join('-')+(ph?'-'+ph:''),manzana:[base.slice(0,2),base.slice(2,4),base.slice(4,7)].join('-'),ph};
+  }
+  function restrictedField(key, kind='general'){
+    const k=keyOf(key);
+    return /titular|propietari|contribuyente|responsabletribut|poseedor|persona|apellido|razonsocial|cuit|cuil|dni|documentoident|email|correo|telefon|celular|contacto|password|token|domiciliofiscal|domiciliopostal|direccionpostal|domicilioparticular|geom|bbox|wkt|urlpago|linkpago|cuotavenc|deudamonto|montodeuda|saldo|importeadeud|intereses|deudatotal|nombrecompleto/.test(k) || (kind==='parcel'&&/^(nombre|domicilio|direccion|nombres)$/.test(k));
+  }
+  function displayLabelV3(k){return FIELD_EXTRA[keyOf(k)]||displayLabel(k);}
+  function publicAttributes(props,kind='general'){
+    return Object.entries(props||{}).filter(([k,v])=>!restrictedField(k,kind)&&v!==null&&v!==undefined&&v!==''&&['string','number','boolean'].includes(typeof v));
+  }
+  function detailsV3(props,title,kind='general',id='data'){
+    const rows=publicAttributes(props,kind);if(!rows.length)return '';
+    return `<details class="source-details" data-detail="${safe(id)}"><summary>${safe(title)} <span>${rows.length} campos</span></summary><div class="details-table">${rows.map(([k,v])=>detailRow(displayLabelV3(k),readable(v))).join('')}</div></details>`;
+  }
+  function copyId(label,value){
+    return `<div class="id-box"><small>${safe(label)}</small><div class="id-box-line"><strong>${safe(value||'No informado')}</strong>${value?`<button type="button" class="copy-id" data-copy="${safe(value)}" aria-label="Copiar ${safe(label)}">Copiar</button>`:''}</div></div>`;
+  }
+  function officialLink(label,url,primary=false){return `<a class="official-link${primary?' primary-link':''}" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(label)} <span class="link-arrow" aria-hidden="true">↗</span></a>`;}
+  function sectionNote(s,warn=false){return `<div class="source-note${warn?' warn':''}">${safe(s)}</div>`;}
+  function jump(id,title,description){return `<button class="parcel-jump" type="button" data-parcel-tab="${id}"><span><strong>${safe(title)}</strong><small>${safe(description)}</small></span><span aria-hidden="true">›</span></button>`;}
+  function resultState(result) {
+    if(!result||result.status==='idle'||result.status==='loading')return 'Consultando fuentes oficiales…';
+    if(result.status==='missing')return 'Capa no identificada en el catálogo público.';
+    if(result.status==='empty')return 'La capa respondió sin datos en este punto.';
+    if(result.status==='error')return 'La fuente no respondió. Podés abrir la consulta oficial.';
+    return 'Datos recibidos de la fuente.';
+  }
+  function catalogMatches(c,d){
+    if(!d.re.test(c.text))return false;
+    if(/historico|archivo|borrador|test|prueba|temporal/.test(c.text))return false;
+    if(d.city){
+      const city=/(?:^|[\s:_-])cordoba(?:[\s:_-]|$)|capital|ciudad de cordoba|municipalidad de cordoba/.test(c.text);
+      const province=/normativa.{0,20}urbana.{0,20}provinc|provinc.{0,20}normativa.{0,20}urbana/.test(c.text);
+      if(!city&&!province)return false;
+      if(/unquillo|villa allende|villa maria|rio cuarto|villa carlos paz|bell ville|jesus maria|cosquin|la falda|saldan|mendiolaza|rio ceballos|alta gracia|san francisco|villa nueva|malvinas argentinas|la calera|noetinger|villa giardino/.test(c.text)&&!province)return false;
+      if(d.id==='use'&&/agricola|rural|cobertura|periurbano|amc/.test(c.text))return false;
+    }
+    if(d.id==='landvalue'&&/rural|alquiler|arrendamiento/.test(c.text))return false;
+    if(d.id==='rentvalue'&&/rural|arrendamiento/.test(c.text))return false;
+    return true;
+  }
+  let catalogJob=null;
+  function chooseCatalogLayer(catalog,d){
+    const candidates=catalog.filter(c=>catalogMatches(c,d));
+    const year=c=>Math.max(0,...(c.text.match(/20[12]\d/g)||[]).map(Number));
+    return candidates.sort((a,b)=>year(b)-year(a)||Number(b.queryable)-Number(a.queryable)||a.name.localeCompare(b.name))[0]||null;
+  }
+  async function loadOfficialCatalog(){
+    if(catalogJob)return catalogJob;
+    state.wmsCatalog.parcel={name:'parcelas',title:'Parcelario provincial',serviceUrl:PARCEL_WMS_URL};
+    state.wmsStatus='pending';updateSourceUI();renderMap();
+    catalogJob=(async()=>{
+      try{
+        const res=await timedFetch(WMS_URL+'?service=WMS&version=1.1.1&request=GetCapabilities',{},14000);
+        if(!res.ok)throw Error('HTTP '+res.status);
+        const xml=new DOMParser().parseFromString(await res.text(),'text/xml');
+        if(xml.querySelector('parsererror'))throw Error('XML inválido');
+        const catalog=Array.from(xml.getElementsByTagNameNS('*','Layer')).map(el=>{
+          const child=n=>Array.from(el.children).find(x=>x.localName===n)?.textContent?.trim()||'';
+          const name=child('Name'),title=child('Title'),abstract=child('Abstract');
+          return name?{name,title,queryable:el.getAttribute('queryable')!=='0',text:normalize(name+' '+title).replace(/_/g,' '),abstract,serviceUrl:WMS_URL}:null;
+        }).filter(Boolean);
+        if(!catalog.length)throw Error('Catálogo vacío');
+        for(const d of EXTRA){const found=chooseCatalogLayer(catalog,d);if(found)state.wmsCatalog[d.id]=found;}
+        state.wmsCatalog.urban=state.wmsCatalog.occupation||state.wmsCatalog.use||state.wmsCatalog.order;
+        state.wmsStatus='ok';
+      }catch(e){state.wmsStatus='error';console.warn('[Atlas] Catálogo público:',e.message);}
+      finally{updateSourceUI();updateLayerUI();renderMap();}
+      return state.wmsCatalog;
+    })();return catalogJob;
+  }
+  const pointCache=new Map();
+  function hasGeometry(f){return f?.geometry&&['Polygon','MultiPolygon'].includes(f.geometry.type);}
+  function exactRecords(point,features,allowPointInfo){
+    return orderFeatures(point,features).filter(f=>pointInGeometry(point,f.geometry)===true||(allowPointInfo&&!hasGeometry(f)));
+  }
+  async function pointWfs(point){
+    const d=.000035,box=[point.lng-d,point.lat-d,point.lng+d,point.lat+d].map(n=>n.toFixed(7)).join(',');
+    const qs=new URLSearchParams({service:'WFS',version:'1.0.0',request:'GetFeature',typeName:'idecor:parcelas',outputFormat:'application/json',maxFeatures:'50',srsName:'EPSG:4326',bbox:box+',EPSG:4326'});
+    const res=await timedFetch(PARCEL_WFS_URL+'?'+qs,{},11000);
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const data=await res.json();if(!Array.isArray(data.features))throw Error('Respuesta no GeoJSON');
+    return exactRecords(point,data.features,false);
+  }
+  function mergeRecords(wfs,wms){
+    const rows=new Map();
+    for(const f of [...wfs,...wms]){
+      const p=f.properties||{},id=accountId(p)||nomenId(p)||f.id||JSON.stringify(publicAttributes(p,'parcel'));
+      if(!rows.has(id))rows.set(id,f);
+      else{const old=rows.get(id);rows.set(id,{...old,geometry:old.geometry||f.geometry,properties:{...f.properties,...old.properties}});}
+    }
+    return Array.from(rows.values());
+  }
+  async function lookupParcel(point) {
+    const key=point.lat.toFixed(7)+','+point.lng.toFixed(7),cached=pointCache.get(key);
+    if(cached&&Date.now()-cached.at<120000)return cached.value;
+    const results=await Promise.allSettled([pointWfs(point),wmsFeatureInfo(point,PARCEL_WMS_URL,'parcelas').then(f=>exactRecords(point,f,true))]);
+    const wfs=results[0].status==='fulfilled'?results[0].value:[],wms=results[1].status==='fulfilled'?results[1].value:[];
+    const records=mergeRecords(wfs,wms);
+    const value={status:records.length?'ok':results.every(r=>r.status==='fulfilled')?'empty':'error',records,source:wfs.length?'WFS / Catastro':wms.length?'WMS / Catastro':'IDECOR',receivedAt:Date.now()};
+    if(value.status==='ok'){pointCache.set(key,{at:Date.now(),value});if(pointCache.size>25)pointCache.delete(pointCache.keys().next().value);}
+    return value;
+  }
+  function fiscalClass(props){
+    const v=field(props,'estado_deuda','estado_pago','estado_cuenta','estado_impositivo','situacion_fiscal','cumplidor','deuda','estado');
+    if(typeof v!=='string')return null;
+    const t=normalize(v).trim();
+    if(/^(al dia|sin deuda|con deuda|exento|exenta|sin datos|ph|sin datos o ph)$/.test(t))return v;
+    return null;
+  }
+  async function fetchExtra(point,d,session){
+    try{
+      await loadOfficialCatalog();
+      const layer=state.wmsCatalog[d.id];
+      if(!layer)return {status:state.wmsStatus==='ok'?'missing':'error',records:[]};
+      const records=exactRecords(point,await wmsFeatureInfo(point,layer.serviceUrl||WMS_URL,layer.name),true);
+      if(d.id==='fiscal'){
+        // Never infer fiscal status from a nearby lot or another PH unit.
+        const selected=session.parcel.records?.[session.selectedRecord||0]?.properties||{},account=accountId(selected),nom=nomenId(selected);
+        const matched=records.filter(f=>{const p=f.properties||{};return account?accountId(p)===account:nom&&nomenId(p)===nom;});
+        return {status:matched.length?'ok':'empty',records:matched.slice(0,1),title:layer.title,name:layer.name,receivedAt:Date.now()};
+      }
+      return {status:records.length?'ok':'empty',records:records.slice(0,8),title:layer.title,name:layer.name,receivedAt:Date.now()};
+    }catch(e){return {status:'error',records:[]};}
+  }
+  function ensureExtras(topic,session){
+    if(!session||session.id!==lastInspectorId)return;
+    const tasks=EXTRA.filter(d=>d.topic===topic);
+    // Limit provider load: queries are initiated only when a visitor opens the corresponding tab.
+    if(topic==='rentas'&&session.parcel.status==='loading')return;
+    const activeKey=topic==='rentas'?String(session.selectedRecord||0):topic;
+    if(session.extraJobs[activeKey])return;
+    session.extraJobs[activeKey]=true;
+    for(const d of tasks)if(!session.extras[d.id])session.extras[d.id]={status:'loading',records:[]};
+    (async()=>{
+      for(let i=0;i<tasks.length;i+=3){
+        const group=tasks.slice(i,i+3);
+        const out=await Promise.all(group.map(d=>fetchExtra(session.point,d,session)));
+        if(session!==inspectorSession||session.id!==lastInspectorId||topic==='rentas'&&activeKey!==String(session.selectedRecord||0))return;
+        group.forEach((d,j)=>session.extras[d.id]=out[j]);
+        if(session.tab===topic)renderParcelInspector();
+      }
+    })();
+  }
+  function dataSection(session,d){
+    const r=session.extras[d.id];
+    if(!r||r.status!=='ok')return `<div class="parcel-section"><h3>${safe(d.name)}</h3><p class="data-status ${r?.status==='error'?'error':''}">${safe(resultState(r))}</p>${officialLink('Consultar fuente oficial',d.link)}</div>`;
+    return `<div class="parcel-section"><h3>${safe(d.name)}</h3><span class="source-label">${safe(r.title||r.name)} · Consultado ahora</span>${r.records.map((f,i)=>{
+      const p=f.properties||{};
+      let rows='';
+      if(d.topic==='municipal'){
+        rows=MUNICIPAL_ALIASES.map(([label,keys])=>[label,field(p,...keys)]).filter(([,v])=>v!=null).map(([label,v])=>detailRow(label,readable(v))).join('');
+      }else if(d.id==='neighborhood'||d.id==='cpc'){
+        const name=field(p,'nombre','barrio','nombre_barrio','nombre_cpc','denominacion','descripcion');
+        if(name!=null)rows+=detailRow('Denominación',readable(name));
+      }else{
+        for(const [label,keys] of [['Valor de referencia',['valor_unitario','valor','vut','vua','valor_m2','valor_usd','valor_pesos']],['Año / período',['anio','ano','periodo','fecha','year']],['Moneda',['moneda','unidad']]]){const v=field(p,...keys);if(v!=null)rows+=detailRow(label,readable(v));}
+        rows+='<p class="source-disclaimer">Estimaciones del estudio publicado; no son tasaciones individuales. Verificá unidad, moneda y período en la fuente.</p>';
+      }
+      return (i?`<span class="source-label">Coincidencia ${i+1}</span>`:'')+rows+detailsV3(p,'Atributos publicados','general',d.id+'-'+i);
+    }).join('')}${officialLink('Ver mapa y normativa oficial',d.link)}</div>`;
+  }
+  function renderParcelSummary(session,record){
+    const p=record?.properties||{};
+    if(session.parcel.status==='loading')return `<div class="query-status" role="status"><span class="busy-dot"></span> Buscando parcela en Catastro provincial…</div>${jump('rentas','Rentas e impuestos','Consulta provincial y municipal')}${jump('municipal','Municipalidad','Planos, normativa y trámites')}`;
+    if(!record)return `<div class="query-empty"><strong>${session.parcel.status==='error'?'Catastro no disponible':'No se encontró una parcela en este punto'}</strong><p>${session.parcel.status==='error'?'El servicio puede estar temporalmente inaccesible. No se muestra un lote vecino ni se inventan datos.':'Puede tratarse de una calle o un espacio público. Acercá el mapa y tocá el interior de un lote.'}</p><button class="inline-try" type="button" id="retryParcel">Reintentar consulta</button></div>${jump('rentas','Rentas e impuestos','Acceso a los organismos oficiales')}${jump('municipal','Municipalidad','Consultar planos y normativa')}${officialLink('Abrir Catastro Online',OFFICIAL.cadastralMap)}`;
+    const n=nomenId(p),acc=accountId(p),mi=municipalId(p);
+    const type=field(p,'Tipo','Tipo_Parcela','tipo_inmueble','tipo_parc');
+    const occ=field(p,'Estado','Estado_Ocupacion','estado_inmueble','situacion','estado_parcela');
+    const land=field(p,'Superficie_Terreno','Superficie_Tierra_Urbana','Superficie_Tierra','sup_terreno','sup_terr','sup_tierra','superficie','sup_tierra_urbana');
+    const built=field(p,'Superficie_Edificada','Superficie_Construida','sup_edificada','sup_edif','sup_const','superficie_mejoras');
+    const total=field(p,'Valuacion_Total','Valuacion','val_total','val_fiscal','valuacion_fiscal');
+    const earth=field(p,'Valuacion_Tierra','val_tierra','valuacion_tierra_libre_mejoras','valuacion_terreno');
+    const improvements=field(p,'Valuacion_Mejoras','val_mejoras','valuacion_edificacion');
+    const valType=field(p,'Tipo_Valuacion','tipo_val','tipovaluacion','tipo_aval');
+    const multi=session.parcel.records.length>1?`<label class="parcel-multi">${session.parcel.records.length} registros para este punto<select id="parcelRecordSelect" aria-label="Elegir cuenta o unidad PH">${session.parcel.records.map((f,i)=>`<option value="${i}" ${i===session.selectedRecord?'selected':''}>${safe(accountId(f.properties)||nomenId(f.properties)||'Registro '+(i+1))}</option>`).join('')}</select></label>`:'';
+    return `<div class="source-banner"><span class="source-verified">Catastro provincial · IDECOR</span><span>Consulta al servicio</span></div>${multi}<div class="parcel-ident">${occ?`<span class="parcel-badge">${safe(readable(occ))}</span>`:''}${type?`<span class="parcel-subtype">${safe(readable(type))}</span>`:''}</div><div class="parcel-kpis">${kpi('Superficie del terreno',areaString(land))}${kpi('Superficie edificada',areaString(built))}${kpi('Valuación fiscal total',moneyString(total),'No es deuda ni valor de mercado')}</div><div class="parcel-section"><h3>Identificación</h3>${copyId('Cuenta de Rentas (Provincia)',acc)}${copyId('Nomenclatura provincial',n)}${mi?copyId('Nomenclatura municipal',mi.display):''}${valType!=null?detailRow('Tipo de valuación',readable(valType)):''}${earth!=null?detailRow('Valuación de tierra',moneyString(earth)):''}${improvements!=null?detailRow('Valuación de mejoras',moneyString(improvements)):''}</div>${jump('rentas','Rentas e impuestos','Cuenta provincial, situación disponible y contribución municipal')}${jump('municipal','Municipalidad','Qué se puede construir, usos, planos y patrimonio')}${jump('entorno','Entorno y valores','Barrio, CPC, servicios y valores de referencia')}${detailsV3(p,'Datos técnicos de la parcela','parcel','parcel')}${officialLink('Informe territorial (Geo Reportes)',OFFICIAL.geoReport)}${sectionNote('Información orientativa, no acredita dominio, deuda cancelada ni factibilidad de obra.')}`;
+  }
+  function renderRentas(session,record){
+    const p=record?.properties||{},acc=accountId(p),mi=municipalId(p),r=session.extras.fiscal;
+    let status='No consultado';
+    if(session.parcel.status==='loading')status='Esperando identificación del lote';
+    else if(!acc&&!nomenId(p))status='No se identificó la cuenta en Catastro';
+    else if(r?.status==='ok'){const c=fiscalClass(r.records[0]?.properties);status=c?c+' · clasificación de la capa': 'La capa no devuelve una clasificación interpretable';}
+    else status=resultState(r);
+    return `<div class="tax-provider"><h3>Rentas Córdoba · Provincia</h3><p>Impuesto inmobiliario provincial. Usá el número de cuenta para consultar deuda, cuotas, cedulones, pagos y beneficios en el portal oficial.</p>${copyId('Número de cuenta provincial',acc)}<div class="source-note"><strong>Estado cartográfico</strong><p class="data-status ${r?.status==='ok'?'ok':''}" style="margin:5px 0">${safe(status)}</p>${r?.status==='ok'?`<small>${safe(r.title||'Capa pública IDECOR')} · Fecha de actualización del estado no confirmada. No sustituye una constancia.</small>`:'<small>No se presume que el impuesto esté al día o en mora.</small>'}</div>${officialLink('Consultar / pagar en Rentas',OFFICIAL.tax,true)}${officialLink('Informe del inmueble y gestiones',OFFICIAL.taxServices)}${officialLink('Información sobre el impuesto',OFFICIAL.taxHelp)}${officialLink('Acerca del mapa Inmobiliario Cumplidor',OFFICIAL.taxMapInfo)}</div><div class="tax-provider"><h3>Municipalidad de Córdoba</h3><p>Contribución municipal sobre el inmueble. Es una consulta separada de Rentas. El portal permite consultar, regularizar y pagar.</p>${copyId('Nomenclatura municipal',mi?.display||'')}${sectionNote('Usá el identificador solicitado por el Portal Tributario. Atlas no consulta automáticamente saldos, pagos ni información del contribuyente.')}${officialLink('Consultar / pagar contribución municipal',OFFICIAL.municipalTax,true)}${officialLink('Guía de trámites y regularización',OFFICIAL.municipalProcedures)}</div><div class="parcel-section"><h3>Documentación catastral</h3>${officialLink('Chequeá los datos de tu inmueble',OFFICIAL.cadastralReport)}${officialLink('Certificado de valuación (requisitos)',OFFICIAL.cadastralCert)}${sectionNote('Los informes, comprobantes, datos personales y gestiones que requieran CiDi o validación se abren en el organismo correspondiente; Atlas no guarda credenciales ni datos tributarios privados.')}</div>`;
+  }
+  function renderMunicipal(session,record){
+    const mi=municipalId(record?.properties||{});
+    return `<div class="parcel-section"><h3>Catastro municipal</h3>${copyId('Distrito · zona · manzana · parcela',mi?.display||'')}${mi?copyId('Identificador de manzana (plano)',mi.manzana):''}<p>La plancheta municipal se busca por distrito, zona y manzana. Consultá también el visor oficial para ver las demás capas de la ciudad.</p>${officialLink('Consultar plano de manzana',OFFICIAL.municipalPlans,true)}${officialLink('Visor de Inteligencia Territorial',OFFICIAL.municipalMap)}${officialLink('Catastro y datos abiertos municipales',OFFICIAL.municipalCad)}</div><div class="parcel-section"><h3>Normativa urbana</h3><p>Consultamos las capas públicas en este punto, aunque no estén visibles en el mapa. Los parámetros solo se muestran cuando la fuente los devuelve.</p>${officialLink('Marco normativo municipal',OFFICIAL.municipalPlanning)}</div>${EXTRA.filter(d=>d.topic==='municipal').map(d=>dataSection(session,d)).join('')}<div class="parcel-section"><h3>Obras y trámites</h3>${officialLink('Obras Privadas Digital y requisitos',OFFICIAL.municipalWorks)}${officialLink('Guía municipal de trámites',OFFICIAL.municipalProcedures)}${sectionNote('La normativa de los mapas es orientativa. Verificá las ordenanzas vigentes y solicitá el informe técnico o permiso correspondiente antes de construir.')}</div>`;
+  }
+  function renderSurroundings(session){
+    const {point,feature}=session;
+    const near=state.osmFeatures.filter(f=>state.active.has(f.type)&&distance(point,f)<=250);
+    const counts=Object.entries(near.reduce((a,f)=>{const name=LAYER_BY_ID[f.type]?.name||f.type;a[name]=(a[name]||0)+1;return a;},{}));
+    let poi=feature?`<div class="parcel-section"><h3>Punto seleccionado · OpenStreetMap</h3>${detailRow('Nombre',feature.name||'Sin nombre')}${detailRow('Categoría',LAYER_BY_ID[feature.type]?.name||feature.type||'Punto de interés')}</div>`:'';
+    return poi+EXTRA.filter(d=>d.topic==='entorno').map(d=>dataSection(session,d)).join('')+`<div class="parcel-section"><h3>Servicios a 250 m</h3>${counts.length?counts.map(([k,v])=>detailRow(k,String(v))).join(''):'<p>No hay puntos cargados en el radio. Activá las capas de servicios para consultar OpenStreetMap.</p>'}<p class="source-disclaimer">Solo puntos cargados de OpenStreetMap, no inventario completo.</p>${officialLink('GeoPortal oficial de la ciudad',OFFICIAL.municipalGeo)}${officialLink('Catálogo municipal de datos abiertos',OFFICIAL.municipalData)}</div><div class="parcel-section"><h3>Ubicación seleccionada</h3>${detailRow('Latitud',formatCoord(point.lat))}${detailRow('Longitud',formatCoord(point.lng))}${officialLink('Abrir el mapa oficial de Catastro',OFFICIAL.cadastralMap)}</div>`;
+  }
+  function renderParcelInspector(){
+    const session=inspectorSession;if(!session||session.id!==lastInspectorId)return;
+    const target=$('inspectorDetails');
+    const openDetails=new Set(Array.from(target.querySelectorAll('details[open][data-detail]')).map(x=>x.dataset.detail));
+    const focusTab=document.activeElement?.dataset?.parcelTab;
+    const selected=session.parcel.records?.[session.selectedRecord||0]||null;
+    const tabs=[['summary','Resumen'],['rentas','Rentas'],['municipal','Municipalidad'],['entorno','Entorno']];
+    const nav=`<nav class="parcel-tabs" role="tablist" aria-label="Información del inmueble">${tabs.map(([id,label])=>`<button role="tab" type="button" data-parcel-tab="${id}" aria-selected="${session.tab===id}" aria-controls="parcelPanel">${label}</button>`).join('')}</nav>`;
+    const content=session.tab==='rentas'?renderRentas(session,selected):session.tab==='municipal'?renderMunicipal(session,selected):session.tab==='entorno'?renderSurroundings(session):renderParcelSummary(session,selected);
+    target.innerHTML=nav+`<div id="parcelPanel" class="parcel-panel" role="tabpanel" aria-label="${safe(tabs.find(x=>x[0]===session.tab)?.[1]||'Resumen')}">${content}</div>`;
+    target.querySelectorAll('details[data-detail]').forEach(el=>{if(openDetails.has(el.dataset.detail))el.open=true;});
+    if(focusTab)target.querySelector(`.parcel-tabs [data-parcel-tab="${focusTab}"]`)?.focus({preventScroll:true});
+    if(selected)$('inspectorTitle').textContent=session.feature?.name||'Ficha del inmueble';
+    else if(session.parcel.status!=='loading')$('inspectorTitle').textContent=session.feature?.name||'Ubicación seleccionada';
+    renderVector();
+  }
+  function changeParcelTab(tab){
+    if(!inspectorSession||!['summary','rentas','municipal','entorno'].includes(tab))return;
+    inspectorSession.tab=tab;
+    $('inspector').scrollTop=0;
+    if(tab!=='summary')ensureExtras(tab,inspectorSession);
+    renderParcelInspector();
+  }
+  async function inspectPointV3(point,feature=null,preloaded=null){
+    state.selected={lat:point.lat,lng:point.lng};
+    const id=++lastInspectorId;
+    const session={id,point,feature,tab:'summary',selectedRecord:0,parcel:preloaded||{status:'loading',records:[]},extras:{},extraJobs:{}};
+    inspectorSession=session;
+    $('inspector').hidden=false;$('inspector').scrollTop=0;
+    $('inspectorTitle').textContent=feature?.name||(preloaded?'Ficha del inmueble':'Consultando parcela…');
+    $('inspectorAddress').textContent='Buscando dirección aproximada…';
+    $('osmPointLink').href=`https://www.openstreetmap.org/?mlat=${point.lat.toFixed(6)}&mlon=${point.lng.toFixed(6)}#map=17/${point.lat.toFixed(6)}/${point.lng.toFixed(6)}`;
+    renderParcelInspector();renderMarkers();updatePermalink();
+    if(!preloaded)lookupParcel(point).then(result=>{
+      if(session!==inspectorSession||id!==lastInspectorId)return;
+      session.parcel=result;
+      if(session.tab==='rentas')ensureExtras('rentas',session);
+      renderParcelInspector();
+    }).catch(()=>{if(session===inspectorSession){session.parcel={status:'error',records:[]};renderParcelInspector();}});
+    reverseGeocode(point).then(address=>{if(id===lastInspectorId)$('inspectorAddress').textContent=address.split(',').slice(0,4).join(',');});
+  }
+  let schemaJob=null;
+  async function parcelSchema(){
+    if(schemaJob)return schemaJob;
+    schemaJob=(async()=>{
+      const qs=new URLSearchParams({service:'WFS',version:'1.0.0',request:'DescribeFeatureType',typeName:'idecor:parcelas'});
+      const res=await timedFetch(PARCEL_WFS_URL+'?'+qs,{},11000);if(!res.ok)throw Error('HTTP '+res.status);
+      const xml=new DOMParser().parseFromString(await res.text(),'text/xml');
+      const fields=Array.from(xml.getElementsByTagNameNS('*','element')).map(x=>({name:x.getAttribute('name')||'',type:x.getAttribute('type')||''})).filter(x=>/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(x.name));
+      if(!fields.length)throw Error('Sin esquema público');
+      return fields;
+    })().catch(e=>{schemaJob=null;throw e;});return schemaJob;
+  }
+  function parcelSearchType(q){
+    if(!/^[\d .-]+$/.test(q.trim()))return null;
+    const n=digits(q);
+    if(n.length===12)return {kind:'account',value:n};
+    if(n.length===10)return {kind:'nomen',value:'110101'+n};
+    if(n.length===16||n.length===21)return {kind:'nomen',value:n};
+    return null;
+  }
+  function interiorPoint(geo){
+    const polys=geo?.type==='Polygon'?[geo.coordinates]:geo?.type==='MultiPolygon'?geo.coordinates:[];
+    if(!polys.length)return null;
+    const ring=polys[0][0];if(!Array.isArray(ring)||ring.length<4)return null;
+    const ys=ring.map(p=>p[1]),xs=ring.map(p=>p[0]),lat=(Math.min(...ys)+Math.max(...ys))/2;
+    const intersections=[];
+    for(let i=1;i<ring.length;i++){const a=ring[i-1],b=ring[i];if((a[1]>lat)!==(b[1]>lat))intersections.push(a[0]+(lat-a[1])*(b[0]-a[0])/(b[1]-a[1]));}
+    intersections.sort((a,b)=>a-b);
+    for(let i=0;i+1<intersections.length;i+=2){const pt={lat,lng:(intersections[i]+intersections[i+1])/2};if(pointInGeometry(pt,geo))return pt;}
+    const p={lat,lng:(Math.min(...xs)+Math.max(...xs))/2};return pointInGeometry(p,geo)?p:null;
+  }
+  let identifierSerial=0;
+  async function searchParcelIdentifier(q,query){
+    const serial=++identifierSerial;
+    if(searchAbort)searchAbort.abort();showSearchMessage('Buscando identificador en Catastro provincial…');
+    try{
+      const fields=await parcelSchema(),aliases=(query.kind==='account'?ACCOUNT_FIELDS:NOM_FIELDS).map(keyOf);
+      const f=fields.find(x=>aliases.includes(keyOf(x.name)));if(!f)throw Error('Campo no publicado');
+      const literal=/string|char/i.test(f.type)?`'${query.value}'`:query.value;
+      const qs=new URLSearchParams({service:'WFS',version:'1.0.0',request:'GetFeature',typeName:'idecor:parcelas',outputFormat:'application/json',maxFeatures:'20',srsName:'EPSG:4326',CQL_FILTER:`${f.name} = ${literal}`});
+      const response=await timedFetch(PARCEL_WFS_URL+'?'+qs,{},14000);if(!response.ok)throw Error('HTTP '+response.status);
+      const data=await response.json();if(!Array.isArray(data.features))throw Error('Sin GeoJSON');
+      if(serial!==identifierSerial||$('searchInput').value.trim()!==q.trim())return;
+      const matches=data.features.map(f=>({f,point:interiorPoint(f.geometry)})).filter(x=>x.point&&withinFocus(x.point)&&(query.kind==='account'?accountId(x.f.properties)===query.value:nomenId(x.f.properties)===query.value));
+      const results=$('searchResults');results.replaceChildren();results.hidden=false;
+      if(!matches.length){showSearchMessage('No se encontró ese identificador dentro del área de Córdoba Capital. Revisá los dígitos.','search-empty');return;}
+      for(const {f,point} of matches){
+        const b=document.createElement('button');b.type='button';b.className='search-result';b.setAttribute('role','option');
+        b.innerHTML=`<span class="result-pin">⌖</span><span><span class="result-title">Parcela ${safe(nomenId(f.properties)||'')}</span><span class="result-sub">Cuenta ${safe(accountId(f.properties)||'no informada')} · Catastro IDECOR</span></span>`;
+        b.onclick=()=>{centerMap(point.lat,point.lng,18);inspectPointV3(point,null,{status:'ok',records:[f],source:'WFS / Catastro'});hideSearch();closeMobileMenu();};results.appendChild(b);
+      }
+    }catch(e){
+      if(serial!==identifierSerial||$('searchInput').value.trim()!==q.trim())return;
+      showSearchMessage('No se pudo consultar el identificador en Catastro. Probá de nuevo o abrí el mapa oficial en Fuentes.','search-empty');
+    }
+  }
+  const originalSearch=searchPlaces;
+  async function searchV3(q){const id=parcelSearchType(q);if(id)return searchParcelIdentifier(q,id);++identifierSerial;return originalSearch(q);}
+  function wireParcelV3(){
+    const root=$('inspectorDetails');
+    root.addEventListener('click',e=>{
+      const tab=e.target.closest('[data-parcel-tab]');if(tab){changeParcelTab(tab.dataset.parcelTab);return;}
+      const copy=e.target.closest('[data-copy]');if(copy){copyText(copy.dataset.copy);return;}
+      if(e.target.closest('#retryParcel')&&inspectorSession)inspectPointV3(inspectorSession.point,inspectorSession.feature);
+    });
+    root.addEventListener('change',e=>{
+      if(e.target.id==='parcelRecordSelect'&&inspectorSession){
+        const s=inspectorSession;s.selectedRecord=Math.min(s.parcel.records.length-1,Math.max(0,Number(e.target.value)||0));
+        delete s.extras.fiscal;delete s.extraJobs[String(s.selectedRecord)];renderParcelInspector();if(s.tab==='rentas')ensureExtras('rentas',s);
+      }
+    });
+    root.addEventListener('keydown',e=>{
+      if(e.target.getAttribute('role')!=='tab'||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      const tabs=Array.from(root.querySelectorAll('[role=tab]')),i=tabs.indexOf(e.target);
+      const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;
+      e.preventDefault();changeParcelTab(tabs[j].dataset.parcelTab);root.querySelector(`[data-parcel-tab="${tabs[j].dataset.parcelTab}"]`)?.focus();
+    });
+  }
+  // Expose safe logic only for the local/CI regression suite; no user data is retained.
+  function runParcelSelfChecks(){
+    const p={Nro_Cuenta:'110100000001',Nomenclatura:'1101010507024007',Superficie_Edificada:0,Titular:'PRIVATE',DNI:'PRIVATE',Monto_Deuda:30};
+    const m=municipalId(p);
+    const tests=[
+      ['account-exact',accountId(p)==='110100000001'],
+      ['municipal-format',m?.display==='05-07-024-007'&&m.manzana==='05-07-024'],
+      ['municipal-search',parcelSearchType('05-07-024-007')?.value==='1101010507024007'],
+      ['zero-value',field(p,'Superficie_Edificada')===0],
+      ['private-fields',!JSON.stringify(publicAttributes(p,'parcel')).includes('PRIVATE')&&!publicAttributes(p,'parcel').some(x=>x[0]==='Monto_Deuda')],
+      ['fiscal-exact',fiscalClass({estado_deuda:'Al día'})==='Al día'&&fiscalClass({estado:'Edificado'})===null],
+      ['city-disambiguation',!catalogMatches({text:'villa maria ocupacion del suelo cordoba'},EXTRA.find(x=>x.id==='occupation'))],
+      ['catalog-year',chooseCatalogLayer([{name:'older',text:'valor tierra urbana 2024',queryable:true},{name:'newer',text:'valor tierra urbana 2025',queryable:true}],EXTRA.find(x=>x.id==='landvalue'))?.name==='newer'],
+      ['geometry-exact',exactRecords({lat:-31.4,lng:-64.2},[{properties:{id:1},geometry:{type:'Polygon',coordinates:[[[-64.1,-31.3],[-64,-31.3],[-64,-31.2],[-64.1,-31.2],[-64.1,-31.3]]]}}],false).length===0]
+    ];
+    return tests.map(([name,pass])=>({name,pass:!!pass}));
+  }
+
+  function inspectPoint(point,feature=null){return inspectPointV3(point,feature);}
+  function discoverWms(){return loadOfficialCatalog();}
   function init() {
-    restoreLocalPreferences(); drawNeighborhoods(); drawLayers(); wireSearch(); wireMap(); wireChrome();
+    restoreLocalPreferences(); if(!location.hash&&!localStorage.getItem('atlas-capital-pref'))state.active.add('parcel'); drawNeighborhoods(); drawLayers(); wireSearch(); wireMap(); wireChrome();
     $('streetBase').classList.toggle('selected', state.base === 'street');
     $('satBase').classList.toggle('selected', state.base === 'satellite');
     $('streetBase').setAttribute('aria-pressed', String(state.base === 'street'));
@@ -770,7 +1474,7 @@ window.ATLAS_CONFIG = {
     discoverWms(); scheduleOsm();
     window.addEventListener('hashchange', () => { parseHash(); updateLayerUI(); renderMap(); scheduleOsm(); });
     // Read-only diagnostics for automated testing. Does not expose personal data.
-    window.__ATLAS_TEST__ = { get center() { return { ...state.center }; }, get zoom() { return state.zoom; }, get activeLayers() { return [...state.active]; }, get base() { return state.base; }, get tool() { return state.tool; }, get osmCount() { return state.osmFeatures.length; }, centerMap, zoomMap, toggleLayer, chooseAt, distance, formatMeters };
+    window.__ATLAS_TEST__ = { get center() { return { ...state.center }; }, get zoom() { return state.zoom; }, get activeLayers() { return [...state.active]; }, get base() { return state.base; }, get tool() { return state.tool; }, get osmCount() { return state.osmFeatures.length; }, centerMap, zoomMap, toggleLayer, chooseAt, distance, formatMeters, get inspectorStatus() { return inspectorSession?.parcel?.status || 'none'; }, get parcelRecordCount() { return inspectorSession?.parcel?.records?.length || 0; }, selfChecks:runParcelSelfChecks, get catalogStatus(){return state.wmsStatus}, get parcelTab(){return inspectorSession?.tab||null} }; 
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
