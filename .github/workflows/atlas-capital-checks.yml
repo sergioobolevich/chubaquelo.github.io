@@ -27,3 +27,14 @@ jobs:
       - name: Official public service diagnostics
         if: always()
         run: node atlas-cordoba-capital/tests/live-services.mjs
+
+  poi-snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build public snapshot
+        run: node atlas-cordoba-capital/tests/build-poi.mjs
