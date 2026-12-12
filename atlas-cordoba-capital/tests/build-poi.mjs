@@ -1,5 +1,7 @@
 // Build the public points-of-interest snapshot for Atlas, never customer/account records.
 import { writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 const root='https://gis.cordoba.gob.ar/server/rest/services/Catastro/Catastro_capas_v3/MapServer';
 const ide='https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor';
 const bbox=[-31.62,-64.46,-31.25,-63.98], epsg='EPSG:4326';
@@ -41,21 +43,9 @@ function add(type,items,source){
  const seen=new Set();records[type]=(items||[]).filter(a=>city(a[1],a[0])).filter(a=>{const k=a[0].toFixed(5)+'|'+a[1].toFixed(5)+'|'+a[2].toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}).map(a=>[+a[0].toFixed(6),+a[1].toFixed(6),a[2],a[3]||'']);
  if(records[type].length){sources[type]=source;console.log('POI_COUNT',type,records[type].length,source.name);}
 }
-async function osm(type){
- const tags=sourceTypes[type],bb=bbox.join(',');
- const q='[out:json][timeout:45];('+tags.map(tag=>'nwr'+tag+'('+bb+');').join('')+');out center;';
- for(const ep of ['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter']){
-  try{
-   const j=await json(qurl(ep,{data:q}),{},55000);
-   if(j.remark||!Array.isArray(j.elements))throw Error('Incomplete data');
-   const items=j.elements.map(e=>[e.lat??e.center?.lat,e.lon??e.center?.lon,cleanName(e.tags?.name,defaults[type]),e.type+'/'+e.id]);
-   add(type,items,{name:'OpenStreetMap',url:sourceUrl,asOf:j.osm3s?.timestamp_osm_base||new Date().toISOString(),coverage:'Córdoba Capital · ejido municipal'});
-   if(records[type]?.length)return;
-  }catch(e){console.log('POI Overpass',type,new URL(ep).hostname,e.message);}
- }
-}
 async function official(type){
- const candidates=catalog.filter(x=>type==='school'?/escuela|establecimiento.{0,20}educativ/i.test(x.name+' '+x.title):/establecimiento.{0,20}salud|centros?.{0,15}salud.{0,15}public|efectores?.{0,15}salud/i.test(x.name+' '+x.title)).filter(x=>!/histor|archivo|borrador|sty_|202[0-3]|201\d/i.test(x.name+' '+x.title));
+ const pinned=type==='school'?'idecor:establecimientos_educativos':'idecor:Centros_Salud';
+ const candidates=catalog.filter(x=>x.name===pinned);
  for(const layer of candidates.slice(0,5)){
   try{
    const u=qurl(ide+'/wfs',{service:'WFS',version:'1.0.0',request:'GetFeature',typeName:layer.name,outputFormat:'application/json',srsName:epsg,bbox:[bbox[1],bbox[0],bbox[3],bbox[2]].join(',')+','+epsg,maxFeatures:'5000'});
@@ -69,11 +59,16 @@ async function official(type){
   }catch(e){console.log('POI IDECOR',type,layer.name,e.message);}
  }
 }
-for(const type of ['school','health','pharmacy','park']){
- if(type==='school'||type==='health')await official(type);
- if(!records[type]?.length)await osm(type);
- if(!records[type]?.length)console.log('POI_MISSING',type);
-}
+for(const type of ['school','health'])await official(type);
+try{
+ const raw=execFileSync(process.env.POI_PYTHON||'python3',[fileURLToPath(new URL('./build-poi-osm.py',import.meta.url))],{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
+ const data=JSON.parse(raw);
+ for(const type of ['school','health','pharmacy','park']){
+  if(records[type]?.length>=10)continue;
+  add(type,data.records[type],{name:'OpenStreetMap · extracto OsmAnd',url:sourceUrl,asOf:data.asOf||null,coverage:'Córdoba Capital · ejido municipal',license:'ODbL 1.0',extract:data.source});
+ }
+}catch(e){console.log('Published OSM extract unavailable',e.message);}
+for(const type of ['school','health','pharmacy','park'])if(!records[type]?.length)console.log('POI_MISSING',type);
 const data={version:1,retrievedAt:new Date().toISOString(),municipality:'Córdoba Capital',sources,records};
 await writeFile(new URL('../poi-public.json',import.meta.url),JSON.stringify(data)+'\n');
 const serialized=JSON.stringify(data);
