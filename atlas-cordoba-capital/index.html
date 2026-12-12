@@ -126,6 +126,7 @@
 @media(max-width:350px){.parcel-tabs button{font-size:11px;padding:8px 1px}.inspector .parcel-kpi{padding:10px 7px}}
 @media(prefers-reduced-motion:reduce){.busy-dot{animation:none}}
 
+.detail-row span:first-child{min-width:0;overflow-wrap:anywhere;flex:0 1 43%}.detail-row strong{min-width:0;max-width:59%;overflow-wrap:anywhere;white-space:pre-wrap}.detail-row.detail-long{display:block}.detail-row.detail-long span{display:block;margin-bottom:5px}.detail-row.detail-long strong{display:block;max-width:none;text-align:left;font-weight:500;line-height:1.55}.detail-doc-link{color:#1d58b5;font-size:12px;font-weight:650}.municipal-group{margin-top:12px}.municipal-group>summary{white-space:normal;gap:8px;align-items:flex-start}.municipal-group>summary span{text-align:right;flex-shrink:0;font-size:10px;max-width:40%}
 </style>
 </head>
 <body>
@@ -828,7 +829,16 @@ window.ATLAS_CONFIG = {
     const n = numberFrom(value);
     return n !== null ? `ARS ${n.toLocaleString('es-AR',{maximumFractionDigits:0})}` : value == null ? 'No informada' : readable(value);
   }
-  function detailRow(label, val) { return `<div class="detail-row"><span>${safe(label)}</span><strong>${safe(val)}</strong></div>`; }
+  function detailRow(label,val){
+    const value=String(val??'');
+    let link='';
+    try{
+      const u=new URL(value.trim());
+      const domains=['cordoba.gob.ar','cba.gov.ar','idecor.gob.ar','mapascordoba.gob.ar','catastrocordoba.gob.ar','rentascordoba.gob.ar'];
+      if(u.protocol==='https:'&&!u.username&&!u.password&&domains.some(d=>u.hostname===d||u.hostname.endsWith('.'+d)))link='<a class="detail-doc-link" href="'+safe(u.href)+'" target="_blank" rel="noopener noreferrer">Abrir documento oficial ↗</a>';
+    }catch{}
+    return '<div class="detail-row'+(value.length>90&&!link?' detail-long':'')+'"><span>'+safe(label)+'</span><strong>'+(link||safe(value))+'</strong></div>';
+  }
   function fullSourceDetails(props, title, omit = []) {
     const ignored = new Set(omit.map(keyOf));
     const entries = Object.entries(props || {}).filter(([k,v]) => v != null && v !== '' && typeof v !== 'object' && !PRIVATE_FIELDS.test(k) && !ignored.has(keyOf(k)));
@@ -1059,6 +1069,8 @@ window.ATLAS_CONFIG = {
     taxHelp:"https://cms.rentascordoba.gob.ar/ca/impuesto-inmobiliario/",
     taxServices:"https://www.rentascordoba.gob.ar/gestiones/",
     taxMapInfo:"https://www.idecor.gob.ar/conoces-el-mapa-inmobiliario-cumplidor/",
+    taxAccessInfo:"https://www.idecor.gob.ar/mapa-de-catastro-nuevos-datos-del-registro-de-la-propiedad/",
+    cidi:"https://cidi.cba.gov.ar/portal-publico/",
     municipalTax:"https://tributariomuni.cordoba.gob.ar/",
     municipalCad:"https://cordoba.gob.ar/catastro/",
     municipalMap:"https://inteligenciaterritorial.cordoba.gob.ar/portal/apps/experiencebuilder/experience/?id=97eea06dbf01443d96bbd411fab8b832",
@@ -1121,7 +1133,7 @@ window.ATLAS_CONFIG = {
     return municipalMetadata.get(d.arcLayer);
   }
   function municipalPublicFields(meta){
-    return meta.fields.filter(f=>MUNICIPAL_PUBLIC_KEYS.has(keyOf(f.name))&&!restrictedField(f.name));
+    return meta.fields.filter(f=>MUNICIPAL_PUBLIC_KEYS.has(keyOf(f.name))&&!restrictedField(f.name)&&!(keyOf(f.name)==='nombre'&&/parcela|dominio/i.test(meta.name||'')));
   }
   async function municipalPointInfo(point,d){
     const meta=await municipalLayerMetadata(d),fields=municipalPublicFields(meta);
@@ -1154,8 +1166,8 @@ window.ATLAS_CONFIG = {
     ['Altura máxima',['altura_maxima','altura_max','alt_max','altura']],
     ['FOS · ocupación del terreno',['fos','f_o_s','factor_ocupacion_suelo']],
     ['FOT · ocupación total',['fot','f_o_t','factor_ocupacion_total']],
-    ['Frente mínimo',['frente_minimo','frente_min','frente']],
-    ['Superficie mínima',['superficie_minima','sup_minima','sup_min','lote_minimo','superficie']],
+    ['Frente mínimo',['frente_minimo','frente_min']],
+    ['Superficie mínima',['superficie_minima','sup_minima','sup_min','lote_minimo']],
     ['Frente mínimo · plan de vivienda',['plan_vivienda_frente']],['Superficie mínima · plan de vivienda',['plan_vivienda_superficie']],['Altura en línea municipal',['altura_lm']],['Altura perimetral',['altura_perim']],['Pisos máximos',['pisos_maximos']],['Pisos en línea municipal',['pisos_lm']],['Cantidad de unidades',['cantidad_unidades']],
     ['Retiro de frente',['retiro_frente','retiro_frontal','retiro_minimo']],
     ['Retiros laterales',['retiro_lateral','retiros_laterales','retiro_le']],['Otros retiros',['otros_retiros']],
@@ -1217,7 +1229,7 @@ window.ATLAS_CONFIG = {
   function catalogMatches(c,d){
     if(/^(sty_|default-style|style_)/i.test((c.name||'').split(':').pop())||c.queryable===false)return false;
     if(!d.re||!d.re.test(c.text))return false;
-    if(d.id==='fiscal'&&!/inmobiliario.{0,25}cumplidor|estado.{0,20}pago.{0,20}inmob|deuda.{0,25}inmobiliaria|inmobiliaria.{0,25}deuda/.test(c.text))return false;
+    if(d.id==='fiscal'&&!/inmobiliario.{0,25}cumplidor/.test(c.text)&&!(/rentas|provincial/.test(c.text)&&/estado.{0,20}pago.{0,20}inmob|deuda.{0,25}inmobiliaria|inmobiliaria.{0,25}deuda/.test(c.text)))return false;
     if(/historico|archivo|borrador|test|prueba|temporal/.test(c.text))return false;
     if(d.city){
       const city=/(?:^|[\s:_-])cordoba(?:[\s:_-]|$)|capital|ciudad de cordoba|municipalidad de cordoba/.test(c.text);
@@ -1348,7 +1360,8 @@ window.ATLAS_CONFIG = {
       if(r.municipalArc){
         rows=publicAttributes(p).map(([k,v])=>detailRow(r.fieldLabels?.[k]||displayLabelV3(k),sourceReadable(v))).join('');
       }else if(d.topic==='municipal'){
-        rows=MUNICIPAL_ALIASES.map(([label,keys])=>[label,field(p,...keys)]).filter(([,v])=>v!=null).map(([label,v])=>detailRow(label,sourceReadable(v))).join('');
+        const aliases=d.id==='subdivision'?MUNICIPAL_ALIASES.map(([label,keys])=>[label,label==='Superficie mínima'?[...keys,'superficie']:label==='Frente mínimo'?[...keys,'frente']:keys]):MUNICIPAL_ALIASES;
+        rows=aliases.map(([label,keys])=>[label,field(p,...keys)]).filter(([,v])=>v!=null).map(([label,v])=>detailRow(label,sourceReadable(v))).join('');
       }else if(d.id==='neighborhood'||d.id==='cpc'){
         const name=field(p,'nombre','barrio','nombre_barrio','nombre_cpc','denominacion','descripcion');
         if(name!=null)rows+=detailRow('Denominación',readable(name));
@@ -1372,8 +1385,10 @@ window.ATLAS_CONFIG = {
     const earth=field(p,'Valuacion_Tierra_Urbana','Valuacion_Tierra','val_tierra','valuacion_tierra_libre_mejoras','valuacion_terreno');
     const improvements=field(p,'Valuacion_Mejoras','val_mejoras','valuacion_edificacion');
     const valType=field(p,'Tipo_Valuacion','tipo_val','tipovaluacion','tipo_aval');
+    const related=numberFrom(field(p,'Cantidad_Cuentas'));
+    const phNotice=related!=null&&related>session.parcel.records.length?sectionNote('Catastro informa '+related+' cuentas asociadas. Esta consulta devolvió '+session.parcel.records.length+' registros. Consultá el informe oficial para el detalle de todas las cuentas.'):'';
     const multi=session.parcel.records.length>1?`<label class="parcel-multi">${session.parcel.records.length} registros para este punto<select id="parcelRecordSelect" aria-label="Elegir cuenta o unidad PH">${session.parcel.records.map((f,i)=>`<option value="${i}" ${i===session.selectedRecord?'selected':''}>${safe(accountId(f.properties)||nomenId(f.properties)||'Registro '+(i+1))}</option>`).join('')}</select></label>`:'';
-    return `<div class="source-banner"><span class="source-verified">Catastro provincial · IDECOR</span><span>Consulta al servicio</span></div>${multi}<div class="parcel-ident">${occ?`<span class="parcel-badge">${safe(readable(occ))}</span>`:''}${type?`<span class="parcel-subtype">${safe(readable(type))}</span>`:''}</div><div class="parcel-kpis">${kpi('Superficie del terreno',areaString(land))}${kpi('Superficie edificada',areaString(built))}${kpi('Valuación fiscal total',moneyString(total),'No es deuda ni valor de mercado')}</div><div class="parcel-section"><h3>Identificación</h3>${copyId('Cuenta de Rentas (Provincia)',acc)}${copyId('Nomenclatura provincial',n)}${mi?copyId('Nomenclatura municipal',mi.display):''}${valType!=null?detailRow('Tipo de valuación',readable(valType)):''}${field(p,'Cantidad_Cuentas')!=null?detailRow('Cuentas asociadas',readable(field(p,'Cantidad_Cuentas'))):''}${field(p,'vigencia_desde')!=null?detailRow('Vigencia fiscal',readable(field(p,'vigencia_desde'))):''}${earth!=null?detailRow('Valuación de tierra urbana',moneyString(earth)):''}${improvements!=null?detailRow('Valuación de mejoras',moneyString(improvements)):''}</div>${jump('rentas','Rentas e impuestos','Cuenta provincial, situación disponible y contribución municipal')}${jump('municipal','Municipalidad','Qué se puede construir, usos, planos y patrimonio')}${jump('entorno','Entorno y valores','Barrio, CPC, servicios y valores de referencia')}${detailsV3(p,'Datos técnicos de la parcela','parcel','parcel')}${officialLink('Informe territorial (Geo Reportes)',OFFICIAL.geoReport)}${sectionNote('Información orientativa, no acredita dominio, deuda cancelada ni factibilidad de obra.')}`;
+    return `<div class="source-banner"><span class="source-verified">Catastro provincial · IDECOR</span><span>Consulta al servicio</span></div>${multi}${phNotice}<div class="parcel-ident">${occ?`<span class="parcel-badge">${safe(readable(occ))}</span>`:''}${type?`<span class="parcel-subtype">${safe(readable(type))}</span>`:''}</div><div class="parcel-kpis">${kpi('Superficie del terreno',areaString(land))}${kpi('Superficie edificada',areaString(built))}${kpi('Valuación fiscal total',moneyString(total),'No es deuda ni valor de mercado')}</div><div class="parcel-section"><h3>Identificación</h3>${copyId('Cuenta de Rentas (Provincia)',acc)}${copyId('Nomenclatura provincial',n)}${mi?copyId('Nomenclatura municipal',mi.display):''}${valType!=null?detailRow('Tipo de valuación',readable(valType)):''}${field(p,'Cantidad_Cuentas')!=null?detailRow('Cuentas asociadas',readable(field(p,'Cantidad_Cuentas'))):''}${field(p,'vigencia_desde')!=null?detailRow('Vigencia fiscal',readable(field(p,'vigencia_desde'))):''}${earth!=null?detailRow('Valuación de tierra urbana',moneyString(earth)):''}${improvements!=null?detailRow('Valuación de mejoras',moneyString(improvements)):''}</div>${jump('rentas','Rentas e impuestos','Cuenta provincial, situación disponible y contribución municipal')}${jump('municipal','Municipalidad','Qué se puede construir, usos, planos y patrimonio')}${jump('entorno','Entorno y valores','Barrio, CPC, servicios y valores de referencia')}${detailsV3(p,'Datos técnicos de la parcela','parcel','parcel')}${officialLink('Informe territorial (Geo Reportes)',OFFICIAL.geoReport)}${sectionNote('Información orientativa, no acredita dominio, deuda cancelada ni factibilidad de obra.')}`;
   }
   function taxValuationRows(p){
     const sections=[
@@ -1400,7 +1415,7 @@ window.ATLAS_CONFIG = {
     else if(!acc&&!nomenId(p))status='No se identificó la cuenta en Catastro';
     else if(r?.status==='ok'){const c=fiscalClass(r.records[0]?.properties);status=c?c+' · clasificación de la capa': 'La capa no devuelve una clasificación interpretable';}
     else status=r?.status==='missing'?'El catálogo actual no identifica una capa pública de estado de deuda. Consultá Rentas.':resultState(r);
-    return `<div class="tax-provider"><h3>Rentas Córdoba · Provincia</h3><p>Impuesto inmobiliario provincial. Usá el número de cuenta para consultar deuda, cuotas, cedulones, pagos y beneficios en el portal oficial.</p>${copyId('Número de cuenta provincial',acc)}${officialLink('Consultar / pagar en Rentas',OFFICIAL.tax,true)}${taxValuationRows(p)}<div class="source-note"><strong>Estado cartográfico</strong><p class="data-status ${r?.status==='ok'?'ok':''}" style="margin:5px 0">${safe(status)}</p>${r?.status==='ok'?`<small>${safe(r.title||'Capa pública IDECOR')} · Fecha de actualización del estado no confirmada. No sustituye una constancia.</small>`:'<small>No se presume que el impuesto esté al día o en mora.</small>'}</div>${officialLink('Informe del inmueble y gestiones',OFFICIAL.taxServices)}${officialLink('Información sobre el impuesto',OFFICIAL.taxHelp)}${officialLink('Acerca del mapa Inmobiliario Cumplidor',OFFICIAL.taxMapInfo)}</div><div class="tax-provider"><h3>Municipalidad de Córdoba</h3><p>Contribución municipal sobre el inmueble. Es una consulta separada de Rentas. El portal permite consultar, regularizar y pagar.</p>${copyId('Nomenclatura municipal',mi?.display||'')}${sectionNote('Usá el identificador solicitado por el Portal Tributario. Atlas no consulta automáticamente saldos, pagos ni información del contribuyente.')}${officialLink('Consultar / pagar contribución municipal',OFFICIAL.municipalTax,true)}${officialLink('Guía de trámites y regularización',OFFICIAL.municipalProcedures)}</div><div class="parcel-section"><h3>Documentación catastral</h3>${officialLink('Chequeá los datos de tu inmueble',OFFICIAL.cadastralReport)}${officialLink('Certificado de valuación (requisitos)',OFFICIAL.cadastralCert)}${sectionNote('Los informes, comprobantes, datos personales y gestiones que requieran CiDi o validación se abren en el organismo correspondiente; Atlas no guarda credenciales ni datos tributarios privados.')}</div>`;
+    return `<div class="tax-provider"><h3>Rentas Córdoba · Provincia</h3><p>Impuesto inmobiliario provincial. Usá el número de cuenta para consultar deuda, cuotas, cedulones, pagos y beneficios en el portal oficial.</p>${copyId('Número de cuenta provincial',acc)}${officialLink('Consultar / pagar en Rentas',OFFICIAL.tax,true)}${taxValuationRows(p)}<div class="source-note"><strong>Estado cartográfico</strong><p class="data-status ${r?.status==='ok'?'ok':''}" style="margin:5px 0">${safe(status)}</p>${r?.status==='ok'?`<small>${safe(r.title||'Capa pública IDECOR')} · Fecha de actualización del estado no confirmada. No sustituye una constancia.</small>`:'<small>No se presume que el impuesto esté al día o en mora.</small>'}</div>${officialLink('Informe del inmueble y gestiones',OFFICIAL.taxServices)}${officialLink('Información sobre el impuesto',OFFICIAL.taxHelp)}${officialLink('Acceso oficial a datos de Rentas y dominio (2026)',OFFICIAL.taxAccessInfo)}${officialLink('Antecedente: mapa Inmobiliario Cumplidor (2019)',OFFICIAL.taxMapInfo)}</div><div class="tax-provider"><h3>Municipalidad de Córdoba</h3><p>Contribución municipal sobre el inmueble. Es una consulta separada de Rentas. El portal permite consultar, regularizar y pagar.</p>${copyId('Nomenclatura municipal',mi?.display||'')}${sectionNote('Usá el identificador solicitado por el Portal Tributario. Atlas no consulta automáticamente saldos, pagos ni información del contribuyente.')}${officialLink('Consultar / pagar contribución municipal',OFFICIAL.municipalTax,true)}${officialLink('Vencimientos, medios de pago y beneficios vigentes',OFFICIAL.municipalTax)}${officialLink('Guía de trámites y regularización',OFFICIAL.municipalProcedures)}</div><div class="parcel-section"><h3>Documentación catastral</h3>${officialLink('Chequeá los datos de tu inmueble',OFFICIAL.cadastralReport)}${officialLink('Ciudadano Digital · gestiones autenticadas',OFFICIAL.cidi)}${officialLink('Certificado de valuación (requisitos)',OFFICIAL.cadastralCert)}${sectionNote('Los informes, comprobantes, datos personales y gestiones que requieran CiDi o validación se abren en el organismo correspondiente; Atlas no guarda credenciales ni datos tributarios privados.')}</div>`;
   }
   function groupMunicipal(session,title,ids){
     const defs=ids.map(id=>EXTRA.find(d=>d.id===id)).filter(Boolean);
