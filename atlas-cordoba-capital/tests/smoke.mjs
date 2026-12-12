@@ -92,6 +92,13 @@ try{
  const body=page.locator('#inspector');
  assert((await body.innerText()).includes('Valuación fiscal total'));
  assert((await body.innerText()).includes('0 m²'));
+ await page.getByRole('tab',{name:'Titularidad y dominio',exact:true}).click();
+ assert((await page.locator('#parcelPanel').innerText()).includes('Informe de Dominio'));
+ assert(await page.getByRole('link',{name:'Guía oficial del informe de dominio'}).isVisible());
+ assert(await page.getByRole('link',{name:'Aguas Cordobesas · Espacio Clientes'}).isVisible());
+ assert(!(await page.locator('#parcelPanel').innerText()).includes('NO_MOSTRAR'));
+ await page.getByRole('tab',{name:'Resumen'}).click();
+
  assert.equal(await page.locator('#mapSvg path[fill-rule="evenodd"]').count(),1,'Highlight selected polygon');
  await body.getByRole('button',{name:'Copiar Cuenta de Rentas (Provincia)'}).click();
  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'110100000001');
@@ -125,6 +132,22 @@ try{
  await page.waitForFunction(()=>window.__ATLAS_TEST__.inspectorStatus==='ok');
  assert((await body.innerText()).includes('110100000002'));
  console.log('PASS desktop: click, exact geometry, PH, clipboard, taxes, municipality, environment, identifier search');
+
+ // Core services continue to work without a live Overpass response.
+ const snapshot={version:1,retrievedAt:'2026-12-01T00:00:00Z',municipality:'Córdoba Capital',sources:{},records:{}};
+ for(const [i,id] of ['school','health','pharmacy','park'].entries()){
+   snapshot.sources[id]={name:'Fuente pública de prueba',url:'https://www.openstreetmap.org/copyright',asOf:'2026-12-01'};
+   snapshot.records[id]=[[center.lat+.001+i*.00025,center.lng+.001,'POI TEST '+id,'test/'+id]];
+ }
+ const servicePage=await desktop.newPage();servicePage.on('pageerror',e=>errors.push(String(e)));
+ await setup(servicePage);
+ await servicePage.route('**/poi-public.json',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(snapshot)}));
+ await servicePage.route('**/*overpass*/**',route=>route.abort());
+ await servicePage.goto(target+'#lat=-31.4167&lng=-64.1833&z=15&base=street&layers=school,health,pharmacy,park',{waitUntil:'domcontentloaded'});
+ await servicePage.waitForFunction(()=>Object.values(window.__ATLAS_TEST__?.poiCounts||{}).length===4&&Object.values(window.__ATLAS_TEST__.poiCounts).every(n=>n===1));
+ assert.equal(await servicePage.locator('.poi-marker').count(),4);
+ for(const id of ['school','health','pharmacy','park'])assert.equal((await servicePage.evaluate(()=>window.__ATLAS_TEST__.poiStatus))[id].status,'snapshot');
+ console.log('PASS all four public POI layers with Overpass unavailable');
  await desktop.close();
  const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
  const phone=await mobile.newPage();phone.on('pageerror',e=>errors.push(String(e)));await setup(phone);await openParcel(phone);
@@ -133,6 +156,8 @@ try{
  const fits=await phone.evaluate(()=>{const e=document.querySelector('#inspector'),r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1&&e.scrollWidth<=e.clientWidth+1;});
  assert(fits,'Mobile inspector fits viewport');
  assert(await phone.getByRole('link',{name:'Consultar / pagar en Rentas'}).isVisible());
+ await phone.getByRole('tab',{name:'Titularidad y dominio'}).click();
+ assert(await phone.getByRole('link',{name:'Abrir Catastro Online'}).first().isVisible());
  await phone.getByRole('tab',{name:'Municipalidad'}).click();
  await phone.waitForFunction(()=>document.querySelector('#parcelPanel').innerText.includes('TEST-Z1'));
  console.log('PASS mobile: no horizontal overflow, usable tabs, official links');
