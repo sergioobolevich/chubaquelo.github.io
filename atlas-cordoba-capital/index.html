@@ -127,6 +127,7 @@
 @media(prefers-reduced-motion:reduce){.busy-dot{animation:none}}
 
 .detail-row span:first-child{min-width:0;overflow-wrap:anywhere;flex:0 1 43%}.detail-row strong{min-width:0;max-width:59%;overflow-wrap:anywhere;white-space:pre-wrap}.detail-row.detail-long{display:block}.detail-row.detail-long span{display:block;margin-bottom:5px}.detail-row.detail-long strong{display:block;max-width:none;text-align:left;font-weight:500;line-height:1.55}.detail-doc-link{color:#1d58b5;font-size:12px;font-weight:650}.municipal-group{margin-top:12px}.municipal-group>summary{white-space:normal;gap:8px;align-items:flex-start}.municipal-group>summary span{text-align:right;flex-shrink:0;font-size:10px;max-width:40%}
+.parcel-tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.parcel-tabs button{grid-column:span 2;white-space:normal;line-height:1.2;overflow-wrap:anywhere;min-height:39px}.parcel-tabs button:nth-child(n+4){grid-column:span 3}.domain-steps{margin:9px 0 12px;padding-left:21px;font-size:12.5px;color:#405673;line-height:1.55}.domain-steps li{margin:7px 0}.poi-retry{border:1px solid #d1ddeb;background:#fff;color:#1d58b5;border-radius:7px;padding:7px 10px;font-size:12px;margin:8px 0 0;min-height:34px}.poi-retry:focus-visible{outline:2px solid #155eef;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -231,7 +232,7 @@ window.ATLAS_CONFIG = {
   idecorParcelWmsUrl: 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wms',
   idecorParcelWfsUrl: 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wfs',
   photonUrl: 'https://photon.komoot.io',
-  overpassEndpoints: ['https://overpass.kumi.systems/api/interpreter'],
+  overpassEndpoints: ['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter'],
   wmsLayers: { parcel: '', urban: '' }
 };
 
@@ -252,7 +253,7 @@ window.ATLAS_CONFIG = {
   const PARCEL_WMS_URL = CONFIG.idecorParcelWmsUrl || 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wms';
   const PARCEL_WFS_URL = CONFIG.idecorParcelWfsUrl || 'https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wfs';
   const PHOTON_URL = (CONFIG.photonUrl || 'https://photon.komoot.io').replace(/\/$/, '');
-  const OVERPASS_ENDPOINTS = Array.isArray(CONFIG.overpassEndpoints) && CONFIG.overpassEndpoints.length ? CONFIG.overpassEndpoints : ['https://overpass.kumi.systems/api/interpreter'];
+  const OVERPASS_ENDPOINTS = Array.isArray(CONFIG.overpassEndpoints) && CONFIG.overpassEndpoints.length ? CONFIG.overpassEndpoints : ['https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter'];
   const OFFICIAL_URL = 'https://www.idecor.gob.ar/mapas-cordoba/';
   const BASES = {
     street: { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '© OpenStreetMap' },
@@ -287,7 +288,7 @@ window.ATLAS_CONFIG = {
     center: { ...ORIGIN }, zoom: 13, base: 'street', active: new Set(),
     opacity: Object.fromEntries(LAYERS.map(l => [l.id, 85])), tool: 'inspect',
     selected: null, measurement: [], radiusCenter: null, radiusMeters: 500,
-    osmFeatures: [], osmError: '', osmLoading: false, osmLastKey: '',
+    osmFeatures: [], osmError: '', osmLoading: false, osmLastKey: '', poiStatus: {},
     wmsCatalog: {}, wmsStatus: 'pendiente',
     geocodeStatus: 'pendiente', activeNeighborhood: '', tapLatLng: null
   };
@@ -531,9 +532,12 @@ window.ATLAS_CONFIG = {
     for (const id of state.active) {
       const l = LAYER_BY_ID[id]; if (!l) continue;
       const card = document.createElement('div'); card.className = 'active-layer';
-      const status = l.type === 'wms' ? (state.wmsCatalog[id] ? 'Geoservicio disponible' : 'Servicio no verificado · abrir IDECOR') : l.type === 'osm' ? (state.osmLoading ? 'Buscando puntos…' : state.osmError ? 'Consulta no disponible' : 'Datos públicos · OSM') : 'Fuente pública';
+      const status = l.type === 'wms' ? (state.wmsCatalog[id] ? 'Geoservicio disponible' : 'Servicio no verificado · abrir IDECOR') : l.type === 'osm' ? poiLayerStatus(id) : 'Fuente pública';
       card.innerHTML = `<div class="active-layer-line"><span class="layer-name"><span class="small-icon" style="color:${l.ink}">${l.icon}</span>${safe(l.name)}</span><button class="layer-close" aria-label="Quitar ${safe(l.name)}">×</button></div><div class="layer-meta">${safe(status)}</div><label class="layer-opacity">Opacidad <input type="range" min="15" max="100" step="5" value="${state.opacity[id]}" aria-label="Opacidad de ${safe(l.name)}" /></label>`;
-      card.querySelector('.layer-close').addEventListener('click', () => toggleLayer(id, false));
+      if(l.type==='osm'&&['error','stale','partial'].includes(state.poiStatus[id]?.status)){
+      const retry=document.createElement('button');retry.type='button';retry.className='poi-retry';retry.textContent='Reintentar carga';retry.onclick=()=>{state.osmLastKey='';poiSnapshotJob=null;requestOsm();};card.appendChild(retry);
+    }
+    card.querySelector('.layer-close').addEventListener('click', () => toggleLayer(id, false));
       card.querySelector('input').addEventListener('input', e => { state.opacity[id] = +e.target.value; renderMap(); });
       target.appendChild(card);
     }
@@ -542,7 +546,7 @@ window.ATLAS_CONFIG = {
   function updateSourceUI() {
     const statuses = [
       ['IDECOR', state.wmsStatus === 'ok' ? 'Disponible' : state.wmsStatus === 'pending' || state.wmsStatus === 'pendiente' ? 'Verificando…' : 'Sin respuesta', state.wmsStatus === 'ok' ? 'ok' : 'wait'],
-      ['OpenStreetMap', state.osmLoading ? 'Consultando…' : state.osmError ? 'Sin respuesta' : 'Bajo demanda', state.osmError ? 'wait' : 'ok'],
+      ['Servicios (IDECOR / OSM)', state.osmLoading ? 'Consultando…' : state.osmError ? 'Cobertura parcial' : state.osmFeatures.length ? 'Datos disponibles' : 'Bajo demanda', state.osmError ? 'wait' : 'ok'],
       ['Photon (direcciones)', state.geocodeStatus === 'ok' ? 'Disponible' : state.geocodeStatus === 'error' ? 'Sin respuesta' : 'Bajo demanda', state.geocodeStatus === 'error' ? 'wait' : 'ok']
     ];
     $('sourceStatus').innerHTML = statuses.map(([n, s, cls]) => `<div class="source-row"><span><i class="source-dot ${cls}"></i>${n}</span><span>${s}</span></div>`).join('');
@@ -582,59 +586,117 @@ window.ATLAS_CONFIG = {
     try { return await fetch(url, { ...options, signal: controller.signal }); } finally { clearTimeout(timer); }
   }
 
-  function osmQuery() {
-    const ids = [...state.active].filter(id => LAYER_BY_ID[id]?.type === 'osm');
-    if (!ids.length) return null;
-    const b = currentBounds(); if (b.south >= b.north || b.west >= b.east) return null;
-    const bb = `${b.south.toFixed(5)},${b.west.toFixed(5)},${b.north.toFixed(5)},${b.east.toFixed(5)}`;
-    const parts = [];
-    for (const id of ids) for (const tag of LAYER_BY_ID[id].osmTags) {
-      parts.push(`node${tag}(${bb});way${tag}(${bb});`);
-    }
-    return { q: `[out:json][timeout:18];(${parts.join('')});out center 900;`, key: `${ids.sort().join('|')}|${state.center.lat.toFixed(3)}|${state.center.lng.toFixed(3)}|${state.zoom}` };
+  const CORE_POI = ['school','health','pharmacy','park'];
+  const poiCache = new Map();
+  let poiSnapshotJob=null, poiRequestSerial=0;
+  function poiLayerStatus(id){
+    const v=state.poiStatus[id];if(!v)return 'Preparando consulta…';
+    if(v.status==='loading')return 'Cargando información…';
+    if(v.status==='error')return 'Fuente temporalmente no disponible';
+    if(v.status==='stale')return 'Datos previos · actualización no disponible';
+    if(v.status==='zoom')return 'Acercá el mapa para ver más detalle';
+    if(v.status==='partial')return 'Resultados parciales · fuente limitada';
+    const box=currentBounds(),count=state.osmFeatures.filter(p=>p.type===id&&p.lat>=box.south&&p.lat<=box.north&&p.lng>=box.west&&p.lng<=box.east).length;
+    const date=v.asOf?new Date(v.asOf):null;
+    const label=v.status==='snapshot'?'Datos publicados':'OpenStreetMap';
+    return count.toLocaleString('es-AR')+' en el mapa · '+label+(date&&!isNaN(date)?' · '+date.toLocaleDateString('es-AR'):'')+(v.source&&v.status==='snapshot'?' · '+v.source:'');
   }
-  function classifyOsm(tags = {}) {
-    if (tags.amenity === 'school' || tags.amenity === 'university') return 'school';
-    if (tags.amenity === 'hospital' || tags.amenity === 'clinic') return 'health';
-    if (tags.amenity === 'pharmacy') return 'pharmacy';
-    if (['park','garden'].includes(tags.leisure)) return 'park';
-    if (tags.highway === 'bus_stop') return 'bus';
-    if (tags.amenity === 'police') return 'police';
-    if (tags.shop === 'supermarket') return 'supermarket';
-    if (tags.tourism === 'museum') return 'museum';
+  function osmQuery(ids=[...state.active].filter(id=>LAYER_BY_ID[id]?.type==='osm')){
+    if(!ids.length)return null;
+    const b=currentBounds();if(b.south>=b.north||b.west>=b.east)return null;
+    const bb=[b.south,b.west,b.north,b.east].map(v=>v.toFixed(5)).join(',');
+    const tags={school:['["amenity"~"^(school|college|university|kindergarten)$"]'],health:['["amenity"~"^(hospital|clinic|doctors)$"]','["healthcare"~"^(hospital|clinic|doctor|doctors|health_centre)$"]'],pharmacy:['["amenity"="pharmacy"]','["healthcare"="pharmacy"]'],park:['["leisure"~"^(park|garden)$"]']};
+    const parts=ids.flatMap(id=>(tags[id]||LAYER_BY_ID[id].osmTags).map(tag=>'nwr'+tag+'('+bb+');'));
+    return {q:'[out:json][timeout:20];('+parts.join('')+');out center;',key:ids.slice().sort().join('|')+'|'+bb+'|'+state.zoom};
+  }
+  function classifyOsm(tags={}){
+    if(tags.amenity==='pharmacy'||tags.healthcare==='pharmacy')return 'pharmacy';
+    if(['school','university','college','kindergarten'].includes(tags.amenity))return 'school';
+    if(['hospital','clinic','doctors'].includes(tags.amenity)||['hospital','clinic','doctor','doctors','health_centre'].includes(tags.healthcare))return 'health';
+    if(['park','garden'].includes(tags.leisure))return 'park';
+    if(tags.highway==='bus_stop')return 'bus';
+    if(tags.amenity==='police')return 'police';
+    if(tags.shop==='supermarket')return 'supermarket';
+    if(tags.tourism==='museum')return 'museum';
     return null;
   }
-  const requestOsm = async () => {
-    const cfg = osmQuery();
-    if (!cfg || state.zoom < 12) { state.osmFeatures = []; state.osmLastKey = ''; renderMarkers(); return; }
-    if (cfg.key === state.osmLastKey && !state.osmError) return;
-    state.osmLastKey = cfg.key; state.osmLoading = true; state.osmError = ''; updateLayerUI(); updateSourceUI();
-    try {
-      const endpoints = OVERPASS_ENDPOINTS;
-      let json, lastError;
-      for (const url of endpoints) {
-        try {
-          const response = await timedFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: new URLSearchParams({ data: cfg.q }) }, 16000);
-          if (!response.ok) throw Error('HTTP ' + response.status);
-          json = await response.json(); break;
-        } catch (e) { lastError = e; }
-      }
-      if (!json || !Array.isArray(json.elements)) throw lastError || Error('Respuesta inválida');
-      if (state.osmLastKey !== cfg.key) return;
-      const unique = new Set(), features = [];
-      for (const e of json.elements) {
-        const type = classifyOsm(e.tags); const point = (e.lat && e.lon) ? { lat: e.lat, lng: e.lon } : (e.center ? { lat: e.center.lat, lng: e.center.lon } : null);
-        if (!type || !point || !withinFocus(point)) continue;
-        const key = `${e.type}:${e.id}`; if (unique.has(key)) continue; unique.add(key);
-        features.push({ ...point, type, name: e.tags?.name || LAYER_BY_ID[type].name.replace(/s$/, ''), tags: e.tags || {}, osmType: e.type, osmId: e.id });
-      }
-      state.osmFeatures = features; state.osmLoading = false; state.osmError = '';
-      renderMarkers(); updateLayerUI(); updateSourceUI();
-    } catch (e) {
-      if (state.osmLastKey !== cfg.key) return;
-      state.osmLoading = false; state.osmError = e.message; state.osmFeatures = [];
-      renderMarkers(); updateLayerUI(); updateSourceUI(); toast('No se pudieron cargar los puntos OSM. Podés seguir usando el mapa.');
+  async function loadPoiSnapshot(){
+    if(poiSnapshotJob)return poiSnapshotJob;
+    poiSnapshotJob=(async()=>{
+      try{
+        const res=await timedFetch(new URL('./poi-public.json',document.baseURI),{cache:'default'},7000);
+        if(!res.ok)return null;
+        const j=await res.json();
+        if(j.version!==1||j.municipality!=='Córdoba Capital'||!j.records||!j.sources)return null;
+        return j;
+      }catch{return null;}
+    })();return poiSnapshotJob;
+  }
+  function snapshotFeatures(snapshot,id){
+    const source=snapshot?.sources?.[id];
+    if(!source||!Array.isArray(snapshot.records?.[id])||!snapshot.records[id].length)return null;
+    const items=snapshot.records[id].filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&withinFocus({lat:x[0],lng:x[1]})&&typeof x[2]==='string').map(x=>({lat:x[0],lng:x[1],type:id,name:x[2].slice(0,180),source:String(source.name||'Datos públicos'),sourceUrl:String(source.url||''),sourceDate:source.asOf||null,snapshotDate:snapshot.retrievedAt,sourceId:x[3]}));
+    return items.length?{items,status:{status:'snapshot',source:String(source.name||'Datos públicos'),asOf:source.asOf||snapshot.retrievedAt}}:null;
+  }
+  async function queryLivePoi(cfg,ids){
+    const cached=poiCache.get(cfg.key);if(cached&&Date.now()-cached.at<300000)return cached.value;
+    let last;
+    for(const endpoint of OVERPASS_ENDPOINTS){
+      try{
+        const url=new URL(endpoint);url.searchParams.set('data',cfg.q);
+        const response=await timedFetch(url,{method:'GET'},24000);
+        if(!response.ok)throw Error('HTTP '+response.status);
+        const json=await response.json();
+        if(!Array.isArray(json.elements)||json.remark)throw Error('Respuesta incompleta');
+        const seen=new Set(),features=[];
+        for(const e of json.elements){
+          const type=classifyOsm(e.tags);const point={lat:e.lat??e.center?.lat,lng:e.lon??e.center?.lon};
+          if(!ids.includes(type)||!Number.isFinite(point.lat)||!Number.isFinite(point.lng)||!withinFocus(point))continue;
+          const key=e.type+':'+e.id;if(seen.has(key))continue;seen.add(key);
+          features.push({...point,type,name:e.tags?.name||LAYER_BY_ID[type].name,source:'OpenStreetMap',sourceUrl:'https://www.openstreetmap.org/copyright',sourceDate:json.osm3s?.timestamp_osm_base||null,osmType:e.type,osmId:e.id});
+        }
+        const value={features,asOf:json.osm3s?.timestamp_osm_base||null};
+        poiCache.set(cfg.key,{at:Date.now(),value});if(poiCache.size>20)poiCache.delete(poiCache.keys().next().value);
+        return value;
+      }catch(e){last=e;}
     }
+    throw last||Error('Servicio no disponible');
+  }
+  const requestOsm=async()=>{
+    const ids=[...state.active].filter(id=>LAYER_BY_ID[id]?.type==='osm').sort();
+    const cfg=osmQuery(ids),key=cfg?.key||'';
+    if(!cfg){++poiRequestSerial;state.osmFeatures=[];state.osmLastKey='';state.osmLoading=false;state.osmError='';state.poiStatus={};renderMarkers();updateLayerUI();updateSourceUI();return;}
+    if(key===state.osmLastKey&&state.osmLoading)return;
+    if(key===state.osmLastKey&&!state.osmError&&ids.every(id=>['snapshot','live','zoom'].includes(state.poiStatus[id]?.status)))return;
+    const serial=++poiRequestSerial;
+    const previous=state.osmFeatures.slice();
+    state.osmLastKey=key;state.osmLoading=true;state.osmError='';
+    state.poiStatus=Object.fromEntries(ids.map(id=>[id,{status:'loading'}]));
+    updateLayerUI();updateSourceUI();
+    const snapshot=ids.some(id=>CORE_POI.includes(id))?await loadPoiSnapshot():null;
+    if(serial!==poiRequestSerial)return;
+    const data=[],missing=[];
+    for(const id of ids){const v=snapshotFeatures(snapshot,id);if(v){data.push(...v.items);state.poiStatus[id]=v.status;}else missing.push(id);}
+    state.osmFeatures=data.concat(previous.filter(f=>missing.includes(f.type)));
+    renderMarkers();updateLayerUI();updateSourceUI();
+    if(missing.length&&state.zoom>=12){
+      try{
+        const live=await queryLivePoi(osmQuery(missing),missing);
+        if(serial!==poiRequestSerial)return;
+        state.osmFeatures=data.concat(live.features);
+        for(const id of missing)state.poiStatus[id]={status:'live',asOf:live.asOf,source:'OpenStreetMap'};
+      }catch(e){
+        if(serial!==poiRequestSerial)return;
+        state.osmError='Fuente temporalmente no disponible';
+        const old=previous.filter(f=>missing.includes(f.type));
+        state.osmFeatures=data.concat(old);
+        for(const id of missing)state.poiStatus[id]={status:old.some(f=>f.type===id)?'stale':'error'};
+      }
+    }else if(missing.length){state.osmFeatures=data;for(const id of missing)state.poiStatus[id]={status:'zoom'};}
+    if(serial!==poiRequestSerial)return;
+    state.osmLoading=false;
+    renderMarkers();updateLayerUI();updateSourceUI();
+    if(inspectorSession?.tab==='entorno')renderParcelInspector();
   };
   const scheduleOsm = sleepDebounce(requestOsm, 550);
 
@@ -972,7 +1034,7 @@ window.ATLAS_CONFIG = {
     for (const f of near) counts[f.type] = (counts[f.type] || 0) + 1;
     const stats = Object.entries(counts).map(([id, num]) => `${LAYER_BY_ID[id].name}: ${num}`).join(' · ');
     $('measurementPill').hidden = false;
-    $('measurementPill').textContent = `${near.length} puntos OSM cargados en ${formatMeters(state.radiusMeters)}${stats ? ' · ' + stats : ''}`;
+    $('measurementPill').textContent = `${near.length} puntos de servicios cargados en ${formatMeters(state.radiusMeters)}${stats ? ' · ' + stats : ''}`;
     toast('Resultado sobre puntos cargados. No representa un inventario completo.');
   }
 
@@ -1084,7 +1146,13 @@ window.ATLAS_CONFIG = {
     cadastralCheck:"https://www.catastrocordoba.gob.ar/ca/chequea-los-datos-de-tu-inmueble/",
     cadastralReport:"https://visualizadorcatastral.cba.gov.ar/",
     cadastralCert:"https://www.catastrocordoba.gob.ar/certificado-de-valuaciones/",
-    cadastralMap:"https://mapascordoba.gob.ar/viewer/",
+    cadastralMap:"https://mapascordoba.gob.ar/viewer/#/mapa/15",
+    catastroInfo:"https://www.idecor.gob.ar/mapas/catastro-online-2/",
+    domainInfo:"https://www.idecor.gob.ar/del-mapa-al-informe-de-dominio-una-conexion-que-simplifica-el-trabajo-profesional/",
+    purchaseInfo:"https://economiaygestionpublica.cba.gov.ar/una-web-para-prevenir-fraudes-en-el-mercado-inmobiliario/",
+    water:"https://www.aguascordobesas.com.ar/espacioClientes/",
+    gas:"https://autogestion.ecogas.com.ar/uiextranet/espacio?e=1",
+    power:"https://www.epec.com.ar/contacto",
     geoReport:"https://georeportes.mapascordoba.gob.ar/",
     rentValues:"https://www.idecor.gob.ar/mapas/mapa-valor-de-alquileres-urbanos-2026/",
     landValues:"https://www.idecor.gob.ar/red-omi/"
@@ -1388,7 +1456,7 @@ window.ATLAS_CONFIG = {
     const related=numberFrom(field(p,'Cantidad_Cuentas'));
     const phNotice=related!=null&&related>session.parcel.records.length?sectionNote('Catastro informa '+related+' cuentas asociadas. Esta consulta devolvió '+session.parcel.records.length+' registros. Consultá el informe oficial para el detalle de todas las cuentas.'):'';
     const multi=session.parcel.records.length>1?`<label class="parcel-multi">${session.parcel.records.length} registros para este punto<select id="parcelRecordSelect" aria-label="Elegir cuenta o unidad PH">${session.parcel.records.map((f,i)=>`<option value="${i}" ${i===session.selectedRecord?'selected':''}>${safe(accountId(f.properties)||nomenId(f.properties)||'Registro '+(i+1))}</option>`).join('')}</select></label>`:'';
-    return `<div class="source-banner"><span class="source-verified">Catastro provincial · IDECOR</span><span>Consulta al servicio</span></div>${multi}${phNotice}<div class="parcel-ident">${occ?`<span class="parcel-badge">${safe(readable(occ))}</span>`:''}${type?`<span class="parcel-subtype">${safe(readable(type))}</span>`:''}</div><div class="parcel-kpis">${kpi('Superficie del terreno',areaString(land))}${kpi('Superficie edificada',areaString(built))}${kpi('Valuación fiscal total',moneyString(total),'No es deuda ni valor de mercado')}</div><div class="parcel-section"><h3>Identificación</h3>${copyId('Cuenta de Rentas (Provincia)',acc)}${copyId('Nomenclatura provincial',n)}${mi?copyId('Nomenclatura municipal',mi.display):''}${valType!=null?detailRow('Tipo de valuación',readable(valType)):''}${field(p,'Cantidad_Cuentas')!=null?detailRow('Cuentas asociadas',readable(field(p,'Cantidad_Cuentas'))):''}${field(p,'vigencia_desde')!=null?detailRow('Vigencia fiscal',readable(field(p,'vigencia_desde'))):''}${earth!=null?detailRow('Valuación de tierra urbana',moneyString(earth)):''}${improvements!=null?detailRow('Valuación de mejoras',moneyString(improvements)):''}</div>${jump('rentas','Rentas e impuestos','Cuenta provincial, situación disponible y contribución municipal')}${jump('municipal','Municipalidad','Qué se puede construir, usos, planos y patrimonio')}${jump('entorno','Entorno y valores','Barrio, CPC, servicios y valores de referencia')}${detailsV3(p,'Datos técnicos de la parcela','parcel','parcel')}${officialLink('Informe territorial (Geo Reportes)',OFFICIAL.geoReport)}${sectionNote('Información orientativa, no acredita dominio, deuda cancelada ni factibilidad de obra.')}`;
+    return `<div class="source-banner"><span class="source-verified">Catastro provincial · IDECOR</span><span>Consulta al servicio</span></div>${multi}${phNotice}<div class="parcel-ident">${occ?`<span class="parcel-badge">${safe(readable(occ))}</span>`:''}${type?`<span class="parcel-subtype">${safe(readable(type))}</span>`:''}</div><div class="parcel-kpis">${kpi('Superficie del terreno',areaString(land))}${kpi('Superficie edificada',areaString(built))}${kpi('Valuación fiscal total',moneyString(total),'No es deuda ni valor de mercado')}</div><div class="parcel-section"><h3>Identificación</h3>${copyId('Cuenta de Rentas (Provincia)',acc)}${copyId('Nomenclatura provincial',n)}${mi?copyId('Nomenclatura municipal',mi.display):''}${valType!=null?detailRow('Tipo de valuación',readable(valType)):''}${field(p,'Cantidad_Cuentas')!=null?detailRow('Cuentas asociadas',readable(field(p,'Cantidad_Cuentas'))):''}${field(p,'vigencia_desde')!=null?detailRow('Vigencia fiscal',readable(field(p,'vigencia_desde'))):''}${earth!=null?detailRow('Valuación de tierra urbana',moneyString(earth)):''}${improvements!=null?detailRow('Valuación de mejoras',moneyString(improvements)):''}</div>${jump('rentas','Rentas e impuestos','Cuenta provincial, situación disponible y contribución municipal')}${jump('municipal','Municipalidad','Qué se puede construir, usos, planos y patrimonio')}${jump('entorno','Entorno y valores','Barrio, CPC, servicios y valores de referencia')}${jump('domain','Titularidad y dominio','Informe de dominio y consultas oficiales')}${detailsV3(p,'Datos técnicos de la parcela','parcel','parcel')}${officialLink('Informe territorial (Geo Reportes)',OFFICIAL.geoReport)}${sectionNote('Información orientativa, no acredita dominio, deuda cancelada ni factibilidad de obra.')}`;
   }
   function taxValuationRows(p){
     const sections=[
@@ -1433,8 +1501,15 @@ window.ATLAS_CONFIG = {
     const {point,feature}=session;
     const near=state.osmFeatures.filter(f=>state.active.has(f.type)&&distance(point,f)<=250);
     const counts=Object.entries(near.reduce((a,f)=>{const name=LAYER_BY_ID[f.type]?.name||f.type;a[name]=(a[name]||0)+1;return a;},{}));
-    let poi=feature?`<div class="parcel-section"><h3>Punto seleccionado · OpenStreetMap</h3>${detailRow('Nombre',feature.name||'Sin nombre')}${detailRow('Categoría',LAYER_BY_ID[feature.type]?.name||feature.type||'Punto de interés')}</div>`:'';
-    return poi+EXTRA.filter(d=>d.topic==='entorno').map(d=>dataSection(session,d)).join('')+`<div class="parcel-section"><h3>Servicios a 250 m</h3>${counts.length?counts.map(([k,v])=>detailRow(k,String(v))).join(''):'<p>No hay puntos cargados en el radio. Activá las capas de servicios para consultar OpenStreetMap.</p>'}<p class="source-disclaimer">Solo puntos cargados de OpenStreetMap, no inventario completo.</p>${officialLink('GeoPortal oficial de la ciudad',OFFICIAL.municipalGeo)}${officialLink('Catálogo municipal de datos abiertos',OFFICIAL.municipalData)}</div><div class="parcel-section"><h3>Ubicación seleccionada</h3>${detailRow('Latitud',formatCoord(point.lat))}${detailRow('Longitud',formatCoord(point.lng))}${officialLink('Abrir el mapa oficial de Catastro',OFFICIAL.cadastralMap)}</div>`;
+    let poi=feature?`<div class="parcel-section"><h3>Punto de interés</h3>${detailRow('Fuente',feature.source||'OpenStreetMap')}${detailRow('Nombre',feature.name||'Sin nombre')}${detailRow('Categoría',LAYER_BY_ID[feature.type]?.name||feature.type||'Punto de interés')}</div>`:'';
+    return poi+EXTRA.filter(d=>d.topic==='entorno').map(d=>dataSection(session,d)).join('')+`<div class="parcel-section"><h3>Servicios a 250 m</h3>${counts.length?counts.map(([k,v])=>detailRow(k,String(v))).join(''):'<p>No hay puntos cargados en el radio. Activá las capas de servicios y verificá su estado de carga.</p>'}<p class="source-disclaimer">Solo puntos de las capas activas cargadas (IDECOR / OpenStreetMap). No es un inventario completo.</p>${officialLink('GeoPortal oficial de la ciudad',OFFICIAL.municipalGeo)}${officialLink('Catálogo municipal de datos abiertos',OFFICIAL.municipalData)}</div><div class="parcel-section"><h3>Ubicación seleccionada</h3>${detailRow('Latitud',formatCoord(point.lat))}${detailRow('Longitud',formatCoord(point.lng))}${officialLink('Abrir el mapa oficial de Catastro',OFFICIAL.cadastralMap)}</div>`;
+  }
+  function renderDomain(session,record){
+    const p=record?.properties||{},n=nomenId(p),acc=accountId(p),m=municipalId(p);
+    return '<div class="parcel-section"><h3>Titularidad y dominio</h3><p>El Registro de la Propiedad informa la situación jurídica del inmueble. El titular del Catastro o de un servicio no necesariamente coincide con el propietario registral.</p>'+copyId('Nomenclatura provincial',n)+copyId('Cuenta de Rentas',acc)+(m?copyId('Nomenclatura municipal',m.display):'')+'</div>'+
+      '<div class="parcel-section"><h3>Solicitar informe de dominio</h3><p>El informe puede indicar titularidad registral, gravámenes, hipotecas, embargos y otras afectaciones.</p><ol class="domain-steps"><li>Abrí Catastro Online y localizá el inmueble por su identificador.</li><li>Seleccioná Registro de la Propiedad – Informe de Dominio.</li><li>Identificate con Ciudadano Digital (CiDi) y aboná la tasa que indique el organismo.</li></ol>'+officialLink('Abrir Catastro Online',OFFICIAL.cadastralMap,true)+officialLink('Guía oficial del informe de dominio',OFFICIAL.domainInfo)+officialLink('Ciudadano Digital',OFFICIAL.cidi)+sectionNote('Atlas no consulta ni publica automáticamente nombres de titulares, informes registrales o datos privados.')+'</div>'+
+      '<div class="parcel-section"><h3>Otras consultas oficiales</h3>'+officialLink('Informe catastral del inmueble',OFFICIAL.cadastralReport)+officialLink('Compra Transparente',OFFICIAL.purchaseInfo)+'</div>'+
+      '<div class="parcel-section"><h3>Servicios del inmueble</h3><p>Consultá tus suministros o los de un inmueble para el que tengas autorización. Un terreno sin conexión puede no tener número de servicio.</p>'+officialLink('Aguas Cordobesas · Espacio Clientes',OFFICIAL.water)+officialLink('EPEC · Atención comercial',OFFICIAL.power)+officialLink('ECOGAS · Autogestión',OFFICIAL.gas)+sectionNote('Los números de suministro, titulares, facturas y saldos no se almacenan ni se consultan automáticamente en Atlas.')+'</div>';
   }
   function renderParcelInspector(){
     const session=inspectorSession;if(!session||session.id!==lastInspectorId)return;
@@ -1442,9 +1517,9 @@ window.ATLAS_CONFIG = {
     const openDetails=new Set(Array.from(target.querySelectorAll('details[open][data-detail]')).map(x=>x.dataset.detail));
     const focusTab=document.activeElement?.dataset?.parcelTab;
     const selected=session.parcel.records?.[session.selectedRecord||0]||null;
-    const tabs=[['summary','Resumen'],['rentas','Rentas'],['municipal','Municipalidad'],['entorno','Entorno']];
+    const tabs=[['summary','Resumen'],['rentas','Rentas'],['municipal','Municipalidad'],['entorno','Entorno'],['domain','Titularidad y dominio']];
     const nav=`<nav class="parcel-tabs" role="tablist" aria-label="Información del inmueble">${tabs.map(([id,label])=>`<button role="tab" type="button" data-parcel-tab="${id}" aria-selected="${session.tab===id}" aria-controls="parcelPanel">${label}</button>`).join('')}</nav>`;
-    const content=session.tab==='rentas'?renderRentas(session,selected):session.tab==='municipal'?renderMunicipal(session,selected):session.tab==='entorno'?renderSurroundings(session):renderParcelSummary(session,selected);
+    const content=session.tab==='rentas'?renderRentas(session,selected):session.tab==='municipal'?renderMunicipal(session,selected):session.tab==='entorno'?renderSurroundings(session):session.tab==='domain'?renderDomain(session,selected):renderParcelSummary(session,selected);
     target.innerHTML=nav+`<div id="parcelPanel" class="parcel-panel" role="tabpanel" aria-label="${safe(tabs.find(x=>x[0]===session.tab)?.[1]||'Resumen')}">${content}</div>`;
     target.querySelectorAll('details[data-detail]').forEach(el=>{if(openDetails.has(el.dataset.detail))el.open=true;});
     if(focusTab)target.querySelector(`.parcel-tabs [data-parcel-tab="${focusTab}"]`)?.focus({preventScroll:true});
@@ -1453,10 +1528,10 @@ window.ATLAS_CONFIG = {
     renderVector();
   }
   function changeParcelTab(tab){
-    if(!inspectorSession||!['summary','rentas','municipal','entorno'].includes(tab))return;
+    if(!inspectorSession||!['summary','rentas','municipal','entorno','domain'].includes(tab))return;
     inspectorSession.tab=tab;
     $('inspector').scrollTop=0;
-    if(tab!=='summary')ensureExtras(tab,inspectorSession);
+    if(['rentas','municipal','entorno'].includes(tab))ensureExtras(tab,inspectorSession);
     renderParcelInspector();
   }
   async function inspectPointV3(point,feature=null,preloaded=null){
@@ -1590,7 +1665,7 @@ window.ATLAS_CONFIG = {
     discoverWms(); scheduleOsm();
     window.addEventListener('hashchange', () => { parseHash(); updateLayerUI(); renderMap(); scheduleOsm(); });
     // Read-only diagnostics for automated testing. Does not expose personal data.
-    window.__ATLAS_TEST__ = { get center() { return { ...state.center }; }, get zoom() { return state.zoom; }, get activeLayers() { return [...state.active]; }, get base() { return state.base; }, get tool() { return state.tool; }, get osmCount() { return state.osmFeatures.length; }, centerMap, zoomMap, toggleLayer, chooseAt, distance, formatMeters, get inspectorStatus() { return inspectorSession?.parcel?.status || 'none'; }, get parcelRecordCount() { return inspectorSession?.parcel?.records?.length || 0; }, selfChecks:runParcelSelfChecks, get catalogStatus(){return state.wmsStatus}, get parcelTab(){return inspectorSession?.tab||null} }; 
+    window.__ATLAS_TEST__ = { get center() { return { ...state.center }; }, get zoom() { return state.zoom; }, get activeLayers() { return [...state.active]; }, get base() { return state.base; }, get tool() { return state.tool; }, get osmCount() { return state.osmFeatures.length; }, get poiStatus(){return JSON.parse(JSON.stringify(state.poiStatus))}, get poiCounts(){return Object.fromEntries(CORE_POI.map(id=>[id,state.osmFeatures.filter(f=>f.type===id).length]))}, centerMap, zoomMap, toggleLayer, chooseAt, distance, formatMeters, get inspectorStatus() { return inspectorSession?.parcel?.status || 'none'; }, get parcelRecordCount() { return inspectorSession?.parcel?.records?.length || 0; }, selfChecks:runParcelSelfChecks, get catalogStatus(){return state.wmsStatus}, get parcelTab(){return inspectorSession?.tab||null} }; 
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
