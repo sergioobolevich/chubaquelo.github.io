@@ -36,5 +36,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install OSM extract parser
+        run: |
+          python3 -m venv /tmp/atlas-poi-venv
+          /tmp/atlas-poi-venv/bin/pip install osmium
       - name: Build public snapshot
+        env:
+          POI_PYTHON: /tmp/atlas-poi-venv/bin/python
         run: node atlas-cordoba-capital/tests/build-poi.mjs
