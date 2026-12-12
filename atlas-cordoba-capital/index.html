@@ -280,6 +280,7 @@ window.ATLAS_CONFIG = {
     { id: 'museum', name: 'Museos', subtitle: 'Cultura', icon: '◈', color: '#f7eaff', ink: '#9656c9', type: 'osm', group: 'advanced', source: 'OpenStreetMap', osmTags: ['["tourism"="museum"]'] }
   ];
   LAYERS.push(...[{"id":"occupation","name":"Ocupación del suelo","subtitle":"Altura, FOS, FOT y retiros","icon":"▤","color":"#f3edff","ink":"#7351ad","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"use","name":"Usos del suelo","subtitle":"Actividades y zonificación","icon":"▤","color":"#edf3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"subdivision","name":"Fraccionamiento","subtitle":"Lote mínimo y frente","icon":"▧","color":"#edf3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"heritage","name":"Patrimonio arquitectónico","subtitle":"Protecciones y catálogo","icon":"◈","color":"#f5edff","ink":"#7654a5","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"developments","name":"Urbanizaciones","subtitle":"Loteos autorizados o aprobados","icon":"▧","color":"#e8f5ef","ink":"#267650","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"order","name":"Ordenamiento territorial","subtitle":"Áreas y restricciones","icon":"▧","color":"#e8f5ef","ink":"#267650","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"landvalue","name":"Valor de tierra urbana","subtitle":"Estimación por año de estudio","icon":"▥","color":"#fff0e0","ink":"#8b561e","type":"wms","group":"advanced","source":"IDECOR"},{"id":"rentvalue","name":"Valor de alquileres urbanos","subtitle":"Estimación por m² y período","icon":"▥","color":"#fff0e0","ink":"#8b561e","type":"wms","group":"advanced","source":"IDECOR"},{"id":"neighborhood","name":"Barrios oficiales","subtitle":"Límites y denominaciones","icon":"▧","color":"#e8f1ff","ink":"#315ba0","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"cpc","name":"Centros de Participación Comunal","subtitle":"Jurisdicciones municipales","icon":"▧","color":"#e8f1ff","ink":"#315ba0","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"}]);
+  LAYERS.push(...[{"id":"promotion","name":"Áreas de promoción urbana","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"blockcenter","name":"Centros de manzana","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"roadclass","name":"Clasificación vial","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"roadsetback","name":"Distancia a ejes viales","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"archaeology","name":"Riesgo arqueológico","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"heritagebuilding","name":"Bienes catalogados","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"heritagesite","name":"Sitios catalogados singulares","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"heritageelement","name":"Elementos urbanos ambientales","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"galleries","name":"Galerías y pasajes comerciales","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"authorized","name":"Loteos autorizados para comercialización","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"buffer","name":"Zona de resguardo ambiental","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"},{"id":"ecoproductive","name":"Franja ecoproductiva","subtitle":"Cartografía oficial municipal","icon":"▧","color":"#eef3ff","ink":"#365db6","type":"wms","group":"advanced","source":"Municipalidad / IDECOR"}]);
   const LAYER_BY_ID = Object.fromEntries(LAYERS.map(l => [l.id, l]));
   let state = {
     center: { ...ORIGIN }, zoom: 13, base: 'street', active: new Set(),
@@ -1089,10 +1090,64 @@ window.ATLAS_CONFIG = {
     {id:'landvalue',name:'Valor estimado de tierra urbana',topic:'entorno',re:/valor.{0,25}tierra.{0,15}urbana|vut.{0,12}urbana/,city:false,link:OFFICIAL.landValues},
     {id:'rentvalue',name:'Valor estimado de alquileres',topic:'entorno',re:/valor.{0,25}alquileres?.{0,15}urban|alquileres?.{0,15}urban/,city:false,link:OFFICIAL.rentValues}
   ];
+  const CITY_LAYERS=[["promotion","Áreas de promoción urbana","CBA_Areas_Promocion_Urbana_8256"],["blockcenter","Centros de manzana","CBA_Centro_de_Manzana_8256"],["roadclass","Clasificación vial","CBA_Red_Vial_8060"],["roadsetback","Distancia a ejes viales","CBA_Red_Vial_9089"],["heritage","Área de protección patrimonial","cba_area_de_proteccion_patrimonial"],["archaeology","Riesgo arqueológico","cba_area_arqueologica_de_riesgo"],["heritagebuilding","Bienes catalogados","cba_inmuebles_catalogados"],["heritagesite","Sitios catalogados singulares","cba_sitios_de_interes"],["heritageelement","Elementos urbanos ambientales","cba_elemento_urbano_ambiental"],["galleries","Galerías y pasajes comerciales","cba_galerias_comerciales"],["developments","Loteos aprobados","loteos_muni_aprobados"],["authorized","Loteos autorizados para comercialización","loteos_muni_autorizados"],["order","Ordenamiento territorial · Ord. 13131","ord_13131"],["buffer","Zona de resguardo ambiental","buffer_13131"],["ecoproductive","Franja ecoproductiva","franja_ecoprod_13131"]];
+  for(const [id,name,pinned] of CITY_LAYERS){
+    const old=EXTRA.find(d=>d.id===id);
+    if(old)Object.assign(old,{name,pinned});
+    else EXTRA.push({id,name,pinned,topic:'municipal',re:/$a/,city:true,link:OFFICIAL.municipalPlanning});
+  }
+  const MUNICIPAL_SERVER='https://gis.cordoba.gob.ar/server/rest/services/Catastro/Catastro_capas_v3/MapServer';
+  const MUNICIPAL_POINT_LAYERS=[["munparcel","Parcela municipal",38,"Parcela","municipal"],["munblock","Manzana oficial",60,"Manzanas","municipal"],["munfuture","Parcela futura",35,"Parcela futura","municipal"],["mununofficial","Manzana no oficializada",39,"Manzanas no oficializadas","municipal"],["munloteo","Registro municipal de loteos",41,"Loteo","municipal"],["munoverlap","Dominio superpuesto (registro gráfico)",34,"Dominio superpuesto","municipal"],["neighborhood","Barrio oficial",52,"Barrio","entorno"],["cpc","Jurisdicción de CPC",56,"CPC 2022","entorno"],["mundistrict","Distrito catastral",51,"Distrito","municipal"],["munzone","Zona catastral",50,"Zona","municipal"],["munejido","Ejido municipal",48,"Ejido municipal","entorno"],["mungreen","Espacio verde municipal",58,"Espacio verde","entorno"],["mungreenarea","Área verde municipal",59,"Areas verdes","entorno"]];
+  for(const [id,name,layer,expected,topic] of MUNICIPAL_POINT_LAYERS){
+    const old=EXTRA.find(d=>d.id===id);
+    const entry={id,name,arcLayer:layer,expected,topic,link:OFFICIAL.municipalMap};
+    if(old)Object.assign(old,entry);
+    else EXTRA.push(entry);
+  }
+  // Only cadastral and geographical attributes intended for public consultation.
+  const MUNICIPAL_PUBLIC_KEYS=new Set(['nomenclatura','nomenclaturacatastral','nomenclaturamunicipal','numeroparcela','numero','loteoficial','manzanaoficial','designacionoficial','superficie','superficieparcela','superficieterreno','superficieedificada','superficiemejoras','estado','tipoparcela','tipoparcelafutura','tipo','materializacion','definitiva','fechaalta','fechabaja','nombre','nombrebarrio','nombrecpc','barrio','cpc','distrito','zona','manzana','parcela','denominacion','codigobarrio','codigocpc','codigo','cod','clase','categoria','tipoloteo','nombrecomercial','cantidadlotes','cantidadviviendas','frente','longitudfrente','fondo','area','perimetro','localidad','departamento','ambito','ordenanza','resolucion','decreto','numeroordenanza','nroordenanza','nrolote','numerolote','tipoespacio','tipoespacioverde','tipoverde','nombreespacioverde','cantidadparcelas','codigodistrito','codigozona','circunscripcion','ph']);
+  const municipalMetadata=new Map();
+  async function municipalLayerMetadata(d){
+    if(!municipalMetadata.has(d.arcLayer)){
+      const job=(async()=>{
+        const res=await timedFetch(MUNICIPAL_SERVER+'/'+d.arcLayer+'?f=json',{},9000);
+        if(!res.ok)throw Error('HTTP '+res.status);
+        const data=await res.json();
+        if(data.error||normalize(data.name)!==normalize(d.expected)||!Array.isArray(data.fields))throw Error('Metadatos no disponibles');
+        return data;
+      })().catch(e=>{municipalMetadata.delete(d.arcLayer);throw e;});
+      municipalMetadata.set(d.arcLayer,job);
+    }
+    return municipalMetadata.get(d.arcLayer);
+  }
+  function municipalPublicFields(meta){
+    return meta.fields.filter(f=>MUNICIPAL_PUBLIC_KEYS.has(keyOf(f.name))&&!restrictedField(f.name));
+  }
+  async function municipalPointInfo(point,d){
+    const meta=await municipalLayerMetadata(d),fields=municipalPublicFields(meta);
+    if(!fields.length)return {status:'missing',records:[],title:meta.name,municipalArc:true};
+    const params=new URLSearchParams({f:'json',where:'1=1',geometry:point.lng+','+point.lat,geometryType:'esriGeometryPoint',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:fields.map(f=>f.name).join(','),returnGeometry:'false',resultRecordCount:'8'});
+    const res=await timedFetch(MUNICIPAL_SERVER+'/'+d.arcLayer+'/query?'+params,{},10000);
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const data=await res.json();
+    if(data.error||!Array.isArray(data.features))throw Error('No disponible');
+    const byName=Object.fromEntries(fields.map(f=>[f.name,f])),labels=Object.fromEntries(fields.map(f=>[f.name,displayLabelV3(f.name)===displayLabel(f.name)&&f.alias?f.alias:displayLabelV3(f.name)]));
+    const records=data.features.slice(0,8).map(f=>{
+      const props={};
+      for(const [k,v] of Object.entries(f.attributes||{})){
+        const def=byName[k];if(!def||v==null||v==='')continue;
+        const code=def.domain?.codedValues?.find(x=>x.code===v);
+        props[k]=code?code.name:def.type==='esriFieldTypeDate'&&typeof v==='number'?new Date(v).toLocaleDateString('es-AR',{timeZone:'America/Argentina/Cordoba'}):v;
+      }
+      return {properties:props};
+    });
+    return {status:records.length?'ok':'empty',records,title:'Municipalidad · '+meta.name,fieldLabels:labels,municipalArc:true,receivedAt:Date.now()};
+  }
   const MUNICIPAL_ALIASES=[
     ['Zona / código',['zona','zonificacion','cod_zona','codigo','zona_codigo','subzona']],
-    ['Denominación',['denominacion','nombre_zona','nombre','descripcion']],
-    ['Ordenanza',['ordenanza','nro_ordenanza','ordenanza_numero','normativa','ord']],
+    ['Denominación',['denominacion','nombre_zona','nombre','descripcion','caracter_urbanistico']],
+    ['Ordenanza',['ordenanza','nro_ordenanza','ordenanza_numero','normativa','ord','ord_original','ord_y_perfil']],
+    ['Ordenanza modificatoria',['ord_modificatoria']],['Artículo',['art_ord']],['Patrón de uso',['patron']],['Perfil / zona',['perfil_o_zona']],['Carácter urbanístico',['caracter_urbanistico']],
     ['Uso dominante',['uso_dominante','usodominante','uso_principal','uso']],
     ['Usos complementarios',['uso_complementario','usos_complementarios','usos_permitidos','actividades_habilitadas']],
     ['Usos no admitidos',['usos_no_admitidos','actividades_no_admitidas','uso_prohibido']],
@@ -1100,12 +1155,13 @@ window.ATLAS_CONFIG = {
     ['FOS · ocupación del terreno',['fos','f_o_s','factor_ocupacion_suelo']],
     ['FOT · ocupación total',['fot','f_o_t','factor_ocupacion_total']],
     ['Frente mínimo',['frente_minimo','frente_min','frente']],
-    ['Superficie mínima',['superficie_minima','sup_minima','sup_min','lote_minimo']],
+    ['Superficie mínima',['superficie_minima','sup_minima','sup_min','lote_minimo','superficie']],
+    ['Frente mínimo · plan de vivienda',['plan_vivienda_frente']],['Superficie mínima · plan de vivienda',['plan_vivienda_superficie']],['Altura en línea municipal',['altura_lm']],['Altura perimetral',['altura_perim']],['Pisos máximos',['pisos_maximos']],['Pisos en línea municipal',['pisos_lm']],['Cantidad de unidades',['cantidad_unidades']],
     ['Retiro de frente',['retiro_frente','retiro_frontal','retiro_minimo']],
-    ['Retiros laterales',['retiro_lateral','retiros_laterales']],
+    ['Retiros laterales',['retiro_lateral','retiros_laterales','retiro_le']],['Otros retiros',['otros_retiros']],
     ['Retiro de fondo',['retiro_fondo','retiro_posterior']],
-    ['Estado de la urbanización',['estado','estado_tramite','estado_urbanizacion']],
-    ['Expediente',['expediente','nro_expediente']],
+    ['Estado de la urbanización',['estado','estado_tramite','estado_urbanizacion']],['Tipo de loteo',['tipo_loteo','tipoloteo']],['Resolución de autorización',['autorizado_por','autorizacion']],['Decreto o resolución de aprobación',['aprobado_por','aprobacion']],
+    ['Expediente',['expediente','nro_expediente','expediente_nro']],
     ['Nombre comercial',['nombre_comercial']],
     ['Cantidad de lotes',['cantidad_lotes','cant_lotes','lotes']],
     ['Cantidad de viviendas',['cantidad_viviendas','cant_viviendas','viviendas']]
@@ -1137,9 +1193,13 @@ window.ATLAS_CONFIG = {
   function publicAttributes(props,kind='general'){
     return Object.entries(props||{}).filter(([k,v])=>!restrictedField(k,kind)&&v!==null&&v!==undefined&&v!==''&&['string','number','boolean'].includes(typeof v));
   }
+  function sourceReadable(v){
+    if(typeof v==='string')return v;
+    return readable(v);
+  }
   function detailsV3(props,title,kind='general',id='data'){
     const rows=publicAttributes(props,kind);if(!rows.length)return '';
-    return `<details class="source-details" data-detail="${safe(id)}"><summary>${safe(title)} <span>${rows.length} campos</span></summary><div class="details-table">${rows.map(([k,v])=>detailRow(displayLabelV3(k),readable(v))).join('')}</div></details>`;
+    return `<details class="source-details" data-detail="${safe(id)}"><summary>${safe(title)} <span>${rows.length} campos</span></summary><div class="details-table">${rows.map(([k,v])=>detailRow(displayLabelV3(k),sourceReadable(v))).join('')}</div></details>`;
   }
   function copyId(label,value){
     return `<div class="id-box"><small>${safe(label)}</small><div class="id-box-line"><strong>${safe(value||'No informado')}</strong>${value?`<button type="button" class="copy-id" data-copy="${safe(value)}" aria-label="Copiar ${safe(label)}">Copiar</button>`:''}</div></div>`;
@@ -1156,7 +1216,7 @@ window.ATLAS_CONFIG = {
   }
   function catalogMatches(c,d){
     if(/^(sty_|default-style|style_)/i.test((c.name||'').split(':').pop())||c.queryable===false)return false;
-    if(!d.re.test(c.text))return false;
+    if(!d.re||!d.re.test(c.text))return false;
     if(d.id==='fiscal'&&!/inmobiliario.{0,25}cumplidor|estado.{0,20}pago.{0,20}inmob|deuda.{0,25}inmobiliaria|inmobiliaria.{0,25}deuda/.test(c.text))return false;
     if(/historico|archivo|borrador|test|prueba|temporal/.test(c.text))return false;
     if(d.city){
@@ -1172,7 +1232,7 @@ window.ATLAS_CONFIG = {
   }
   let catalogJob=null;
   function chooseCatalogLayer(catalog,d){
-    const pinned={occupation:'CBA_Ordenanza_8256',use:'CBA_Ordenanza_8133',subdivision:'CBA_Ordenanza_8060_Modificaciones'}[d.id];
+    const pinned=d.pinned||{occupation:'CBA_Ordenanza_8256',use:'CBA_Ordenanza_8133',subdivision:'CBA_Ordenanza_8060_Modificaciones'}[d.id];
     if(pinned){const match=catalog.find(c=>c.name.split(':').pop().toLowerCase()===pinned.toLowerCase()&&c.queryable!==false);if(match)return match;}
     const candidates=catalog.filter(c=>catalogMatches(c,d));
     const year=c=>Math.max(0,...(c.text.match(/20[12]\d/g)||[]).map(Number));
@@ -1242,6 +1302,10 @@ window.ATLAS_CONFIG = {
     return null;
   }
   async function fetchExtra(point,d,session){
+    if(d.arcLayer!=null){
+      try{const city=await municipalPointInfo(point,d);if(city.status==='ok'||!d.re)return city;}
+      catch(e){if(!d.re)return {status:'error',records:[],municipalArc:true};}
+    }
     try{
       await loadOfficialCatalog();
       const layer=state.wmsCatalog[d.id];
@@ -1258,7 +1322,7 @@ window.ATLAS_CONFIG = {
   }
   function ensureExtras(topic,session){
     if(!session||session.id!==lastInspectorId)return;
-    const tasks=EXTRA.filter(d=>d.topic===topic);
+    const tasks=EXTRA.filter(d=>d.topic===topic).sort((a,b)=>Number(['munparcel','munblock','occupation','use','subdivision'].includes(b.id))-Number(['munparcel','munblock','occupation','use','subdivision'].includes(a.id)));
     // Limit provider load: queries are initiated only when a visitor opens the corresponding tab.
     if(topic==='rentas'&&session.parcel.status==='loading')return;
     const activeKey=topic==='rentas'?String(session.selectedRecord||0):topic;
@@ -1281,8 +1345,10 @@ window.ATLAS_CONFIG = {
     return `<div class="parcel-section"><h3>${safe(d.name)}</h3><span class="source-label">${safe(r.title||r.name)} · Consultado ahora</span>${r.records.map((f,i)=>{
       const p=f.properties||{};
       let rows='';
-      if(d.topic==='municipal'){
-        rows=MUNICIPAL_ALIASES.map(([label,keys])=>[label,field(p,...keys)]).filter(([,v])=>v!=null).map(([label,v])=>detailRow(label,readable(v))).join('');
+      if(r.municipalArc){
+        rows=publicAttributes(p).map(([k,v])=>detailRow(r.fieldLabels?.[k]||displayLabelV3(k),sourceReadable(v))).join('');
+      }else if(d.topic==='municipal'){
+        rows=MUNICIPAL_ALIASES.map(([label,keys])=>[label,field(p,...keys)]).filter(([,v])=>v!=null).map(([label,v])=>detailRow(label,sourceReadable(v))).join('');
       }else if(d.id==='neighborhood'||d.id==='cpc'){
         const name=field(p,'nombre','barrio','nombre_barrio','nombre_cpc','denominacion','descripcion');
         if(name!=null)rows+=detailRow('Denominación',readable(name));
@@ -1290,7 +1356,7 @@ window.ATLAS_CONFIG = {
         for(const [label,keys] of [['Valor de referencia',['valor_unitario','valor','vut','vua','valor_m2','valor_usd','valor_pesos']],['Año / período',['anio','ano','periodo','fecha','year']],['Moneda',['moneda','unidad']]]){const v=field(p,...keys);if(v!=null)rows+=detailRow(label,readable(v));}
         rows+='<p class="source-disclaimer">Estimaciones del estudio publicado; no son tasaciones individuales. Verificá unidad, moneda y período en la fuente.</p>';
       }
-      return (i?`<span class="source-label">Coincidencia ${i+1}</span>`:'')+rows+detailsV3(p,'Atributos publicados','general',d.id+'-'+i);
+      return (i?`<span class="source-label">Coincidencia ${i+1}</span>`:'')+rows+(r.municipalArc?'':detailsV3(p,'Atributos publicados','general',d.id+'-'+i));
     }).join('')}${officialLink('Ver mapa y normativa oficial',d.link)}</div>`;
   }
   function renderParcelSummary(session,record){
@@ -1336,9 +1402,17 @@ window.ATLAS_CONFIG = {
     else status=r?.status==='missing'?'El catálogo actual no identifica una capa pública de estado de deuda. Consultá Rentas.':resultState(r);
     return `<div class="tax-provider"><h3>Rentas Córdoba · Provincia</h3><p>Impuesto inmobiliario provincial. Usá el número de cuenta para consultar deuda, cuotas, cedulones, pagos y beneficios en el portal oficial.</p>${copyId('Número de cuenta provincial',acc)}${officialLink('Consultar / pagar en Rentas',OFFICIAL.tax,true)}${taxValuationRows(p)}<div class="source-note"><strong>Estado cartográfico</strong><p class="data-status ${r?.status==='ok'?'ok':''}" style="margin:5px 0">${safe(status)}</p>${r?.status==='ok'?`<small>${safe(r.title||'Capa pública IDECOR')} · Fecha de actualización del estado no confirmada. No sustituye una constancia.</small>`:'<small>No se presume que el impuesto esté al día o en mora.</small>'}</div>${officialLink('Informe del inmueble y gestiones',OFFICIAL.taxServices)}${officialLink('Información sobre el impuesto',OFFICIAL.taxHelp)}${officialLink('Acerca del mapa Inmobiliario Cumplidor',OFFICIAL.taxMapInfo)}</div><div class="tax-provider"><h3>Municipalidad de Córdoba</h3><p>Contribución municipal sobre el inmueble. Es una consulta separada de Rentas. El portal permite consultar, regularizar y pagar.</p>${copyId('Nomenclatura municipal',mi?.display||'')}${sectionNote('Usá el identificador solicitado por el Portal Tributario. Atlas no consulta automáticamente saldos, pagos ni información del contribuyente.')}${officialLink('Consultar / pagar contribución municipal',OFFICIAL.municipalTax,true)}${officialLink('Guía de trámites y regularización',OFFICIAL.municipalProcedures)}</div><div class="parcel-section"><h3>Documentación catastral</h3>${officialLink('Chequeá los datos de tu inmueble',OFFICIAL.cadastralReport)}${officialLink('Certificado de valuación (requisitos)',OFFICIAL.cadastralCert)}${sectionNote('Los informes, comprobantes, datos personales y gestiones que requieran CiDi o validación se abren en el organismo correspondiente; Atlas no guarda credenciales ni datos tributarios privados.')}</div>`;
   }
+  function groupMunicipal(session,title,ids){
+    const defs=ids.map(id=>EXTRA.find(d=>d.id===id)).filter(Boolean);
+    if(!defs.length)return '';
+    const n=defs.filter(d=>session.extras[d.id]?.status==='ok').length;
+    const pending=defs.some(d=>!session.extras[d.id]||['idle','loading'].includes(session.extras[d.id].status));
+    const label=pending?'Consultando…':n+' / '+defs.length+' con información';
+    return '<details class="source-details municipal-group" data-detail="group-'+defs[0].id+'"><summary>'+safe(title)+' <span>'+safe(label)+'</span></summary>'+defs.map(d=>dataSection(session,d)).join('')+'</details>';
+  }
   function renderMunicipal(session,record){
     const mi=municipalId(record?.properties||{});
-    return `<div class="parcel-section"><h3>Catastro municipal</h3>${copyId('Distrito · zona · manzana · parcela',mi?.display||'')}${mi?copyId('Identificador de manzana (plano)',mi.manzana):''}<p>La plancheta municipal se busca por distrito, zona y manzana. Consultá también el visor oficial para ver las demás capas de la ciudad.</p>${officialLink('Consultar plano de manzana',OFFICIAL.municipalPlans,true)}${officialLink('Visor de Inteligencia Territorial',OFFICIAL.municipalMap)}${officialLink('Catastro y datos abiertos municipales',OFFICIAL.municipalCad)}</div><div class="parcel-section"><h3>Normativa urbana</h3><p>Consultamos las capas públicas en este punto, aunque no estén visibles en el mapa. Los parámetros solo se muestran cuando la fuente los devuelve.</p>${officialLink('Marco normativo municipal',OFFICIAL.municipalPlanning)}</div>${EXTRA.filter(d=>d.topic==='municipal').map(d=>dataSection(session,d)).join('')}<div class="parcel-section"><h3>Obras y trámites</h3>${officialLink('Obras Privadas Digital y requisitos',OFFICIAL.municipalWorks)}${officialLink('Guía municipal de trámites',OFFICIAL.municipalProcedures)}${sectionNote('La normativa de los mapas es orientativa. Verificá las ordenanzas vigentes y solicitá el informe técnico o permiso correspondiente antes de construir.')}</div>`;
+    return `<div class="parcel-section"><h3>Catastro municipal</h3>${copyId('Distrito · zona · manzana · parcela',mi?.display||'')}${mi?copyId('Identificador de manzana (plano)',mi.manzana):''}<p>La plancheta municipal se busca por distrito, zona y manzana. Consultá también el visor oficial para ver las demás capas de la ciudad.</p>${officialLink('Consultar plano de manzana',OFFICIAL.municipalPlans,true)}${officialLink('Visor de Inteligencia Territorial',OFFICIAL.municipalMap)}${officialLink('Catastro y datos abiertos municipales',OFFICIAL.municipalCad)}</div><div class="parcel-section"><h3>Normativa urbana</h3><p>Consultamos el registro municipal y las ordenanzas en este punto, aunque las capas no estén activas. Las secciones desplegables incluyen normativa complementaria, loteos y patrimonio. Los datos municipales y provinciales pueden diferir.</p>${officialLink('Marco normativo municipal',OFFICIAL.municipalPlanning)}</div>${['munparcel','munblock','occupation','use','subdivision'].map(id=>dataSection(session,EXTRA.find(d=>d.id===id))).join('')}${groupMunicipal(session,'Más datos del registro catastral',['mundistrict','munzone','munfuture','mununofficial','munoverlap'])}${groupMunicipal(session,'Normativa complementaria',['promotion','blockcenter','roadclass','roadsetback'])}${groupMunicipal(session,'Patrimonio y protecciones',['heritage','archaeology','heritagebuilding','heritagesite','heritageelement','galleries'])}${groupMunicipal(session,'Urbanizaciones y loteos',['munloteo','developments','authorized'])}${groupMunicipal(session,'Ordenamiento y ambiente',['order','buffer','ecoproductive'])}<div class="parcel-section"><h3>Obras y trámites</h3>${officialLink('Obras Privadas Digital y requisitos',OFFICIAL.municipalWorks)}${officialLink('Guía municipal de trámites',OFFICIAL.municipalProcedures)}${sectionNote('La normativa de los mapas es orientativa. Verificá las ordenanzas vigentes y solicitá el informe técnico o permiso correspondiente antes de construir.')}</div>`;
   }
   function renderSurroundings(session){
     const {point,feature}=session;
@@ -1476,6 +1550,7 @@ window.ATLAS_CONFIG = {
       ['municipal-search',parcelSearchType('05-07-024-007')?.value==='1101010507024007'],
       ['zero-value',field(p,'Superficie_Edificada')===0],
       ['unsafe-number',digits(123456789012345678)===''],
+      ['municipal-public-fields',municipalPublicFields({fields:[{name:'nomenclatura'},{name:'superficie'},{name:'notasinternas'},{name:'creadopor'},{name:'titular'}]}).map(f=>f.name).join(',')==='nomenclatura,superficie'],
       ['official-tax-fields',taxValuationRows({Valuacion:5000,base_imponible_tierra_urbana:2000,base_imponible_mejoras:0}).includes('Base imponible de mejoras')],
       ['pinned-municipal',chooseCatalogLayer([{name:'CBA_Ordenanza_8256',text:'cba ordenanza 8256',queryable:true},{name:'fake',text:'cordoba ocupacion del suelo 2026',queryable:true}],EXTRA.find(x=>x.id==='occupation'))?.name==='CBA_Ordenanza_8256'],
       ['private-fields',!JSON.stringify(publicAttributes(p,'parcel')).includes('PRIVATE')&&!publicAttributes(p,'parcel').some(x=>x[0]==='Monto_Deuda')],
