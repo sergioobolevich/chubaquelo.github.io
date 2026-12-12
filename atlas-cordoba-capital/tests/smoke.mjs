@@ -161,7 +161,21 @@ try{
    return route.abort('failed');
  });
  try{
-   await livePage.goto(target+'#lat=-31.4176&lng=-64.1901&z=17&base=street&layers=parcel',{waitUntil:'domcontentloaded'});
+   const geometryUrl='https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/parcelas/wfs?'+new URLSearchParams({service:'WFS',version:'1.0.0',request:'GetFeature',typeName:'idecor:parcelas',outputFormat:'application/json',maxFeatures:'6',srsName:'EPSG:4326',bbox:'-64.19015,-31.41765,-64.19005,-31.41755,EPSG:4326',propertyName:'geom'});
+   const geoRes=await fetch(geometryUrl,{signal:AbortSignal.timeout(20000)});
+   assert(geoRes.ok,'Official test geometry service');
+   const geo=await geoRes.json();
+   function inside(pt,ring){let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
+   function pickInterior(g){const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];let best=null;
+     for(const poly of polys){const ring=poly[0],ys=ring.map(p=>p[1]),xs=ring.map(p=>p[0]);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+       for(let i=1;i<12;i++)for(let j=1;j<12;j++){const pt=[minX+(maxX-minX)*i/12,minY+(maxY-minY)*j/12];if(!inside(pt,ring)||poly.slice(1).some(r=>inside(pt,r)))continue;const clearance=Math.min(...poly.flatMap(r=>r.slice(1).map((b,k)=>{const a=r[k],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((pt[0]-a[0])*dx+(pt[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(pt[0]-a[0]-t*dx,pt[1]-a[1]-t*dy);})));if(!best||clearance>best.clearance)best={pt,clearance};}
+     }return best;
+   }
+   const interior=(geo.features||[]).map(f=>pickInterior(f.geometry)).filter(Boolean).sort((a,b)=>b.clearance-a.clearance)[0];
+   assert(interior&&interior.clearance>0.000002,'Verified test point inside a public cadastral polygon');
+   const [lng,lat]=interior.pt;
+   assert(lat< -31.25&&lat> -31.62&&lng< -63.98&&lng> -64.46,'Geometry uses expected geographic coordinates');
+   await livePage.goto(target+'#lat='+lat+'&lng='+lng+'&z=19&base=street&layers=parcel',{waitUntil:'domcontentloaded'});
    await livePage.waitForFunction(()=>window.__ATLAS_TEST__);
    const viewport=await livePage.locator('#mapViewport').boundingBox();
    await livePage.locator('#mapViewport').click({position:{x:viewport.width/2,y:viewport.height/2}});
